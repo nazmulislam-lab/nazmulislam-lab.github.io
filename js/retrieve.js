@@ -45,6 +45,13 @@ export function answerQuestion(profile, question) {
   if (isPublicationQuestion(q)) {
     return { text: formatPublications(profile), confident: true };
   }
+  const namedSkill = matchAgentSkill(profile, q);
+  if (namedSkill && !isAgentSkillListQuestion(q)) {
+    return { text: formatAgentSkill(namedSkill), confident: true };
+  }
+  if (isAgentSkillListQuestion(q)) {
+    return { text: formatAgentSkills(profile), confident: true };
+  }
   if (isSkillsQuestion(q)) {
     return { text: formatSkills(profile), confident: true };
   }
@@ -137,6 +144,23 @@ export function buildDocs(profile) {
     text: formatSkills(profile),
     match: ["skills", "programming languages", "tech stack", "tools"]
   });
+
+  for (const skill of profile.agentSkills || []) {
+    docs.push({
+      id: `agent-skill:${skill.id || skill.name}`,
+      title: skill.name,
+      text: formatAgentSkill(skill),
+      match: skill.match || []
+    });
+  }
+  if ((profile.agentSkills || []).length) {
+    docs.push({
+      id: "agent-skills",
+      title: "Agent skills",
+      text: formatAgentSkills(profile),
+      match: ["agent skills", "claude skills", "skills he wrote", "skills he has written"]
+    });
+  }
 
   for (const project of profile.projects) {
     docs.push({
@@ -310,6 +334,48 @@ function formatSkills(profile) {
     lines.push(`• ${group.group}: ${group.items.join(", ")}`);
   }
   return lines.join("\n");
+}
+
+function formatAgentSkill(skill) {
+  const lines = [`${skill.name}.`];
+  const summary = visitorText(skill.summary);
+  if (summary) lines.push(summary);
+  const custom = (skill.links || []).filter((link) => link && visitorText(link.href) && visitorText(link.label));
+  if (custom.length) {
+    for (const link of custom) lines.push(`${link.label}: ${link.href}`);
+  } else if (visitorText(skill.url)) {
+    lines.push(skill.url);
+  }
+  return lines.join("\n");
+}
+
+function formatAgentSkills(profile) {
+  const lines = ["Agent skills he has written:", ""];
+  for (const skill of profile.agentSkills || []) {
+    const summary = visitorText(skill.summary);
+    lines.push(`• ${skill.name}${summary ? ` — ${summary}` : ""}`);
+    if (visitorText(skill.url)) lines.push(`  ${skill.url}`);
+  }
+  return lines.join("\n");
+}
+
+function matchAgentSkill(profile, q) {
+  let best = null;
+  for (const skill of profile.agentSkills || []) {
+    const terms = [skill.name, skill.id, ...(skill.match || [])];
+    for (const term of terms) {
+      if (!hasPhrase(q, term)) continue;
+      const len = normalize(term).length;
+      if (len < 6) continue;
+      if (!best || len > best.len) best = { skill, len };
+    }
+  }
+  return best ? best.skill : null;
+}
+
+function isAgentSkillListQuestion(q) {
+  if (/\b(agent skills?|claude skills?|ai agent skills?)\b/.test(q)) return true;
+  return /\bskills?\b/.test(q) && /\b(wrote|written|authored)\b/.test(q);
 }
 
 function matchProject(profile, q) {

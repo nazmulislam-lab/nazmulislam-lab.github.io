@@ -202,6 +202,7 @@ function renderProfile(profile) {
   }
 
   renderSkills(profile.skills);
+  renderAgentSkills(profile.agentSkills);
   renderInterests(profile.about && profile.about.interests);
   renderEducation(profile.education);
   renderPublications(profile);
@@ -231,6 +232,37 @@ function renderSkills(groups) {
     wrap.append(name, values);
     root.append(wrap);
   }
+}
+
+function renderAgentSkills(skills) {
+  const items = (skills || []).filter((item) => item && !isPlaceholder(item.name) && !isPlaceholder(item.summary) && !isPlaceholder(item.url));
+  const section = document.querySelector("[data-agent-skills-section]");
+  const nav = document.querySelector("[data-nav-skills]");
+  const root = document.querySelector("[data-agent-skills]");
+  if (section) section.hidden = items.length === 0;
+  if (nav) nav.hidden = items.length === 0;
+  if (!root) return;
+  root.replaceChildren();
+  for (const skill of items) root.append(agentSkillCard(skill));
+}
+
+function agentSkillCard(skill) {
+  const card = document.createElement("article");
+  card.className = "project-card";
+  const body = document.createElement("div");
+  body.className = "project-body";
+  const title = document.createElement("h3");
+  title.textContent = skill.name;
+  const summary = document.createElement("p");
+  summary.textContent = skill.summary;
+  const links = document.createElement("div");
+  links.className = "project-links";
+  const custom = (skill.links || []).filter((link) => link && !isPlaceholder(link.href) && !isPlaceholder(link.label));
+  const items = custom.length ? custom : [{ label: "Open skill", href: skill.url }];
+  for (const link of items) links.append(textLink(link.href, link.label, "button button-ghost"));
+  body.append(title, summary, links);
+  card.append(body);
+  return card;
 }
 
 function renderInterests(items) {

@@ -26,6 +26,12 @@ html = fill(html, "skills", profile.skills.map((group) => `<div><dt>${escapeHtml
 html = fill(html, "publications", publicationsHtml(profile));
 html = fill(html, "experience", profile.experience.map(jobHtml).join("\n"));
 html = fill(html, "projects", profile.projects.filter((item) => item.available && item.summary).map(projectHtml).join("\n"));
+const agentSkills = (profile.agentSkills || []).filter((item) => item && item.name && item.summary && item.url);
+html = html.replace(
+  /<section id="skills" class="section reveal"(?: hidden)? data-agent-skills-section>/,
+  `<section id="skills" class="section reveal"${agentSkills.length ? "" : " hidden"} data-agent-skills-section>`
+);
+html = fill(html, "agent-skills", agentSkills.map(agentSkillHtml).join("\n"));
 html = fill(html, "education", profile.education.map(eduHtml).join("\n"));
 html = fill(html, "certs-pro", certItems(profile.certifications, "professional"));
 html = fill(html, "certs-online", certItems(profile.certifications, "online"));
@@ -105,6 +111,17 @@ function jobHtml(job) {
   const duties = (job.duties || []).map((duty) => `<li>${escapeHtml(duty)}</li>`).join("");
   const org = [job.org, job.location].filter(Boolean).join(" · ");
   return `<article class="job"><p class="job-dates">${escapeHtml(job.dates)}</p><div class="job-body"><span class="job-mark" aria-hidden="true"></span><h3>${escapeHtml(job.role)}</h3><p class="job-org">${escapeHtml(org)}</p><ul class="duties">${duties}</ul></div></article>`;
+}
+
+function agentSkillHtml(skill) {
+  const links = agentSkillLinks(skill);
+  return `<article class="project-card"><div class="project-body"><h3>${escapeHtml(skill.name)}</h3><p>${escapeHtml(skill.summary)}</p><div class="project-links">${links}</div></div></article>`;
+}
+
+function agentSkillLinks(skill) {
+  const custom = (skill.links || []).filter((link) => link && link.href && link.label);
+  const items = custom.length ? custom : [{ label: "Open skill", href: skill.url }];
+  return items.map((link) => `<a class="button button-ghost" href="${escapeAttr(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join("");
 }
 
 function projectHtml(project) {
