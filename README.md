@@ -20,7 +20,8 @@ Change a fact there, run `node scripts/build.mjs`, commit, and push to `main`. R
 | Talks | `talks` (leave `[]` until you have a real talk) |
 | Press | `press`. An item is `{ "outlet", "title", "headline", "author", "date", "url", "image", "imageAlt", "quote", "note" }`. `title` is the card’s own heading. `headline` is the outlet’s original headline, shown smaller and muted under `title`. The cards render in `#media`. `#press` still lands on the same section. Leave `press` as `[]` to hide the section. `image` is a file in the repo, not a hotlink. |
 | Jobs | `experience`. `dates` is the timeline label (for example `Aug 2024 – Present`). `duties` is the bullet list. Leave `dates` as `""` only when a range is unknown. |
-| Skills | `skills` |
+| Skills | `skills` (languages, tools, and systems in the About column) |
+| Agent skills | `agentSkills`. Each item is `{ "name", "summary", "url" }`. Optional `links` is `[{ "label", "href" }]` when a skill needs more than one button. The homepage section is `#skills`. |
 | Projects | `projects` (`image` is the card preview) |
 | Email, GitHub, LinkedIn, X, WhatsApp, Google Scholar | `contact`. LinkedIn is `https://www.linkedin.com/in/nazmul87/`. X is `contact.x` (`https://x.com/nzml087`) and `contact.xLabel` (`@nzml087`). WhatsApp is `contact.whatsapp` (`https://wa.me/12342829758`) and `contact.whatsappLabel` (`+1 234-282-9758`); a social button hides if its URL is empty. `scholar` is the Google Scholar profile URL. |
 | Hobbies, hometown, gallery | `beyond` (the section hides until something is filled) |

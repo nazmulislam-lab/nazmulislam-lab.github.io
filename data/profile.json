@@ -536,6 +536,74 @@
       ]
     }
   ],
+  "agentSkills": [
+    {
+      "id": "human-touch",
+      "name": "human-touch",
+      "summary": "Claude skill that rewrites AI-sounding prose in two passes. Combines stop-slop and humanizer.",
+      "url": "https://github.com/nazmulislam-lab/human-touch",
+      "match": [
+        "human-touch",
+        "human touch",
+        "stop-slop",
+        "stop slop",
+        "humanizer"
+      ]
+    },
+    {
+      "id": "karpathy-guardrails",
+      "name": "karpathy-guardrails",
+      "summary": "Skill, templates, and generator to enforce Andrej Karpathy's agentic engineering principles across Claude Code, Antigravity, and other AI agents.",
+      "url": "https://github.com/nazmulislam-lab/karpathy-guardrails",
+      "match": [
+        "karpathy-guardrails",
+        "karpathy guardrails",
+        "karpathy"
+      ]
+    },
+    {
+      "id": "slide-lessons",
+      "name": "slide-lessons",
+      "summary": "Part of learn-lessons: turns a slide deck into short, quizzed, fact-checked lessons with spaced review, so you can learn the deck without reading it. Works in Claude Code, Codex, Gemini CLI, and other agents.",
+      "url": "https://github.com/nazmulislam-lab/learn-lessons/tree/main/skills/slide-lessons",
+      "match": [
+        "slide-lessons",
+        "slide lessons",
+        "slide deck"
+      ]
+    },
+    {
+      "id": "video-lessons",
+      "name": "video-lessons",
+      "summary": "Part of learn-lessons: turns a YouTube video into short, quizzed, fact-checked lessons with spaced review, so you can learn it without watching. Works in Claude Code, Codex, Gemini CLI, and other agents.",
+      "url": "https://github.com/nazmulislam-lab/learn-lessons/tree/main/skills/video-lessons",
+      "match": [
+        "video-lessons",
+        "video lessons",
+        "youtube video"
+      ]
+    },
+    {
+      "id": "pennylane-skill",
+      "name": "pennylane",
+      "summary": "Skill for differentiable quantum circuits with PennyLane. Contributed to sickn33/agentic-awesome-skills (merged pull request).",
+      "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/pennylane",
+      "links": [
+        {
+          "label": "Open skill",
+          "href": "https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/pennylane"
+        },
+        {
+          "label": "Pull request",
+          "href": "https://github.com/sickn33/agentic-awesome-skills/pull/2352"
+        }
+      ],
+      "match": [
+        "pennylane skill",
+        "differentiable quantum"
+      ]
+    }
+  ],
   "projects": [
     {
       "id": "multi-agent-system",
