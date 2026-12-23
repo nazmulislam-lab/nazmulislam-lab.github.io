@@ -150,8 +150,8 @@ assert.ok(work.indexOf('id="projects"') < work.indexOf('id="side-projects"'));
 assert.ok(work.indexOf('id="side-projects"') < work.indexOf('id="skills"'));
 
 const community = readFileSync(new URL("../community.html", import.meta.url), "utf8");
-assert.match(community, /<title>Community · Md Nazmul Islam<\/title>/);
-assert.match(community, /<a href="community.html" aria-current="page">Community<\/a>/);
+assert.match(community, /<title>Community Impact · Md Nazmul Islam<\/title>/);
+assert.match(community, /<a href="community.html" aria-current="page">Community Impact<\/a>/);
 assert.match(community, /id="services"/);
 assert.match(community, /id="lessons"/);
 assert.ok(community.indexOf('id="services"') < community.indexOf('id="lessons"'));
@@ -165,15 +165,15 @@ assert.doesNotMatch(home + work + community, /founder|startup|company of mine/i)
 assert.match(community, /id="request"/);
 assert.match(community, /data-copy-email/);
 assert.match(community, /data-calendly/);
-assert.match(home, /<a href="community.html">Community<\/a>/);
-assert.match(work, /<a href="community.html">Community<\/a>/);
+assert.match(home, /<a href="community.html">Community Impact<\/a>/);
+assert.match(work, /<a href="community.html">Community Impact<\/a>/);
 
 const blogIndex = readFileSync(new URL("../blog/index.html", import.meta.url), "utf8");
 const blogPost = readFileSync(new URL("../blog/post.html", import.meta.url), "utf8");
 assert.match(blogIndex, /<a href="\.\.\/work\.html">Projects<\/a>/);
 assert.match(blogPost, /<a href="\.\.\/work\.html">Projects<\/a>/);
-assert.match(blogIndex, /<a href="\.\.\/community\.html">Community<\/a>/);
-assert.match(blogPost, /<a href="\.\.\/community\.html">Community<\/a>/);
+assert.match(blogIndex, /<a href="\.\.\/community\.html">Community Impact<\/a>/);
+assert.match(blogPost, /<a href="\.\.\/community\.html">Community Impact<\/a>/);
 assert.doesNotMatch(blogIndex, /index\.html#projects|index\.html#side-projects|index\.html#skills/);
 assert.doesNotMatch(blogPost, /index\.html#projects|index\.html#side-projects|index\.html#skills/);
 assert.match(blogIndex, /data-blog-filters/);
