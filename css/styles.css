@@ -1661,6 +1661,21 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
   height: auto;
 }
 
+.exindel-demo { margin: 0 0 1rem; padding: 0; overflow: hidden; }
+.exindel-demo-media { background: #fff; }
+.exindel-demo-media img {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin-inline: auto;
+}
+.exindel-demo figcaption {
+  padding: 0.85rem 1.25rem 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 @media (max-width: 860px) {
   .app-grid { grid-template-columns: 1fr; }
   .app-card-tall .app-media img { max-width: 400px; margin-inline: auto; }
