@@ -33,7 +33,7 @@
   <rect x="376" y="202" width="300" height="96" rx="16" fill="#fff" stroke="#9a4d2c" stroke-width="2" stroke-dasharray="7 6"/>
   <text x="526" y="242" text-anchor="middle" class="b">profile.txt</text>
   <text x="526" y="272" text-anchor="middle" class="s">fact sheet about Nazmul</text>
-  <text x="44" y="334" class="tag">✓ No secret key in the site</text>
+  <text x="360" y="334" text-anchor="middle" class="tag">✓ No secret key in the site</text>
 
   <!-- arrows down -->
   <line x1="194" y1="298" x2="194" y2="444" stroke="#0c6b66" stroke-width="3" marker-end="url(#a)"/>
