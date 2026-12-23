@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" width="720" height="860" role="img" aria-labelledby="t d">
+  <title id="t">How the Ask about Nazmul chat works</title>
+  <desc id="d">A visitor asks a question. The chat on Nazmul's website sends the question and the last few messages to the chat address on Exindel's server, where the AI model answers using profile.txt, which the server reads from the site about once an hour. The answer streams back to the chat word by word. There is no secret key in the site, and Exindel limits each visitor to 6 questions a minute and 100 a day, and the whole chat to 1,000 a day.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0c6b66"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9a4d2c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Outfit", "Segoe UI", Arial, sans-serif; fill: #1a1916; }
+    .h { font-size: 26px; font-weight: 600; }
+    .b { font-size: 22px; }
+    .s { font-size: 19px; fill: #5c564c; }
+    .tag { font-size: 19px; font-weight: 600; fill: #0c6b66; }
+    .cu { font-size: 19px; fill: #9a4d2c; }
+  </style>
+  <rect x="0" y="0" width="720" height="860" rx="28" fill="#fffdf8"/>
+
+  <!-- 1 visitor -->
+  <rect x="150" y="24" width="420" height="72" rx="36" fill="#1a1916"/>
+  <text x="360" y="68" text-anchor="middle" class="h" style="fill:#f6f3ec">1. A visitor asks a question</text>
+  <line x1="360" y1="96" x2="360" y2="138" stroke="#0c6b66" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- website -->
+  <rect x="20" y="146" width="680" height="210" rx="22" fill="#f6f3ec" stroke="#d8d1c4" stroke-width="2"/>
+  <text x="44" y="182" class="h">Nazmul’s website</text>
+  <rect x="44" y="202" width="300" height="96" rx="16" fill="#fff" stroke="#0c6b66" stroke-width="2"/>
+  <text x="194" y="242" text-anchor="middle" class="b">2. Chat box sends</text>
+  <text x="194" y="272" text-anchor="middle" class="b">the question</text>
+  <rect x="376" y="202" width="300" height="96" rx="16" fill="#fff" stroke="#9a4d2c" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="526" y="242" text-anchor="middle" class="b">profile.txt</text>
+  <text x="526" y="272" text-anchor="middle" class="s">fact sheet about Nazmul</text>
+  <text x="360" y="334" text-anchor="middle" class="tag">✓ No secret key in the site</text>
+
+  <!-- arrows down -->
+  <line x1="194" y1="298" x2="194" y2="444" stroke="#0c6b66" stroke-width="3" marker-end="url(#a)"/>
+  <text x="208" y="392" class="s">question +</text>
+  <text x="208" y="416" class="s">last few messages</text>
+  <line x1="526" y1="298" x2="526" y2="444" stroke="#9a4d2c" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#g)"/>
+  <text x="512" y="392" text-anchor="end" class="cu">read about</text>
+  <text x="512" y="416" text-anchor="end" class="cu">once an hour</text>
+
+  <!-- exindel -->
+  <rect x="20" y="452" width="680" height="250" rx="22" fill="#eef5f4" stroke="#b9d6d3" stroke-width="2"/>
+  <text x="44" y="488" class="h">Exindel’s server</text>
+  <rect x="44" y="508" width="300" height="96" rx="16" fill="#fff" stroke="#0c6b66" stroke-width="2"/>
+  <text x="194" y="548" text-anchor="middle" class="b">Chat address</text>
+  <text x="194" y="578" text-anchor="middle" class="s">made for this chat</text>
+  <line x1="344" y1="556" x2="370" y2="556" stroke="#0c6b66" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="376" y="508" width="300" height="96" rx="16" fill="#fff" stroke="#0c6b66" stroke-width="2"/>
+  <text x="526" y="548" text-anchor="middle" class="b">3. AI model answers</text>
+  <text x="526" y="578" text-anchor="middle" class="s">holds the secret key</text>
+  <text x="44" y="644" class="tag">✓ Limits: 6 a minute and 100 a day per visitor</text>
+  <text x="44" y="674" class="tag">✓ 1,000 questions a day in total</text>
+
+  <!-- answer back -->
+  <line x1="360" y1="702" x2="360" y2="756" stroke="#0c6b66" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="90" y="764" width="540" height="72" rx="36" fill="#0c6b66"/>
+  <text x="360" y="808" text-anchor="middle" class="h" style="fill:#f7fffe">4. Answer appears, word by word</text>
+</svg>

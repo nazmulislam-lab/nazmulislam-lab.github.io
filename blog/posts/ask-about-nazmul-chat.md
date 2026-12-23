@@ -18,6 +18,8 @@ I wanted anyone to be able to ask a question in their own words and get a short,
 
 ## How it works, in plain words
 
+![How the chat works: a visitor asks a question; the chat box on Nazmul’s website sends the question and the last few messages to a chat address on Exindel’s server; the AI model there answers using profile.txt, which the server reads from the site about once an hour; the answer appears in the chat word by word. There is no secret key in the site, and Exindel limits each visitor to 6 questions a minute and 100 a day, and the whole chat to 1,000 a day.](../assets/blog/ask-chat-diagram.svg "How the chat works, from question to answer")
+
 **Where the answers come from.** The answers are written by an AI model that runs on Exindel, my free lab for AI and Physical AI. Exindel offers a free LLM API. An API is a door that lets one program ask another program for something. Here, my website sends the visitor's question through that door to Exindel's computer, called the server, and the server sends back the answer.
 
 **How the AI knows about me.** The AI doesn't search the internet or guess. My site has a plain text file called `profile.txt`, a short fact sheet about my jobs, studies, papers and skills. Exindel's server reads that file about once an hour and uses it to answer. When I add something new to the site, like a new paper, I update the fact sheet at the same time, so the chat knows about it within an hour.
@@ -26,7 +28,7 @@ I wanted anyone to be able to ask a question in their own words and get a short,
 
 Normally, using an AI API needs a secret key, a bit like a password that proves you're allowed in. If I put that key in my website, anyone could copy it and use the AI on my account. So the key never comes to my site. Instead, I set up a special address on Exindel made just for this chat. My site sends only the visitor's question, with the last few messages of the chat so the AI can follow along. Exindel's server holds the key and my fact sheet, does the AI work on its side, and sends back only the answer.
 
-Could someone who finds that address use it too? Yes, in a limited way, and that's fine. Here is what protects it:
+That address isn't a secret: anyone who looks at my site's code can find it. Could they use it too? Yes, in a limited way, and that's fine. Here is what protects it:
 
 - **The key stays hidden.** Whoever calls the address only gets answers from the chat, never the key behind it. The key never leaves Exindel's server.
 - **Other websites can't easily borrow it.** Web browsers only let my website, nazmulislam-lab.github.io, call that address. Another site can't simply put my chat on its own pages. Someone who writes their own program could still send it questions directly, so this alone isn't enough.

@@ -1388,6 +1388,10 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
 
 .post-figure figcaption { margin-top: 0.4rem; }
 
+.post-figure img[src$=".svg"] { max-width: 640px; margin-inline: auto; border-radius: 22px; }
+
+.post-figure:has(img[src$=".svg"]) figcaption { text-align: center; }
+
 .post-video,
 .post-gallery,
 .post-certificate,
