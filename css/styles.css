@@ -1643,3 +1643,23 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
   cursor: not-allowed;
   transform: none;
 }
+
+.app-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 820fr) minmax(0, 400fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.app-card { padding: 0; overflow: hidden; }
+
+.app-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 860px) {
+  .app-grid { grid-template-columns: 1fr; }
+  .app-card-tall .app-media img { max-width: 400px; margin-inline: auto; }
+}
