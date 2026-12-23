@@ -1601,6 +1601,10 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
 
 .community-more { margin: 1.2rem 0 0; }
 
+.community-classes { margin: 0.2rem 0 0.9rem; }
+
+.community-classes .request-label { margin: 0 0 0.4rem; }
+
 .request-box {
   max-width: 40rem;
   padding: 1.1rem 1.2rem;

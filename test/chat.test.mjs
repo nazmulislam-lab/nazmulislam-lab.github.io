@@ -108,4 +108,6 @@ for (const page of ["index.html", "work.html", "community.html", "blog/index.htm
   for (const name of classes) assert.ok(text.includes(name), `profile.txt mentions ${name}`);
 }
 
+assert.match(profileText.toString("utf8"), /AI generalist classes he can give on request but has not taught yet/);
+
 console.log("chat tests passed");
