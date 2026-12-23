@@ -24,7 +24,7 @@ I wanted anyone to be able to ask a question in their own words and get a short,
 
 **Why it's safe to put on a public site.** Anyone can read the code of a website. So there are no passwords or secret keys in my site's code that someone could copy and misuse.
 
-Normally, using an AI API needs a secret key, a bit like a password that proves you're allowed in. If I put that key in my website, anyone could copy it and use the AI on my account. So the key never comes to my site. Instead, I set up a special address on Exindel made just for this chat. My site sends only the visitor's question to that address. Exindel's server holds the key and my fact sheet, does the AI work on its side, and sends back only the answer.
+Normally, using an AI API needs a secret key, a bit like a password that proves you're allowed in. If I put that key in my website, anyone could copy it and use the AI on my account. So the key never comes to my site. Instead, I set up a special address on Exindel made just for this chat. My site sends only the visitor's question, with the last few messages of the chat so the AI can follow along. Exindel's server holds the key and my fact sheet, does the AI work on its side, and sends back only the answer.
 
 Two things stop people from misusing that address:
 
