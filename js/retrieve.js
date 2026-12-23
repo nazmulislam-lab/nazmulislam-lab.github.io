@@ -216,7 +216,7 @@ function formatAllProjects(profile) {
   const side = (profile.sideProjects || []).filter((item) => item.available);
   appendProjectLines(lines, research);
   if (side.length) {
-    if (research.length) lines.push("", "Explorations:", "");
+    if (research.length) lines.push("", "Web and desktop apps:", "");
     appendProjectLines(lines, side);
   }
   return lines.join("\n");

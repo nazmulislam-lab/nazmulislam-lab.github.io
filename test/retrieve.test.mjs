@@ -55,9 +55,9 @@ for (const [question, needles] of cases) {
 }
 
 const projectList = answerQuestion(profile, "What projects has he built?").text;
-assert.match(projectList, /Explorations:/);
+assert.match(projectList, /Web and desktop apps:/);
 assert.doesNotMatch(projectList, /Side projects/);
-assert.match(answerQuestion(profile, "What are his explorations?").text, /Explorations:|Multi Agent System/);
+assert.match(answerQuestion(profile, "What are his explorations?").text, /Web and desktop apps:|Multi Agent System/);
 
 assert.equal(profile.chat.llm.endpoint, "https://exindel.com/llm-api/profile/message");
 assert.equal(chatEndpoint(profile), "https://exindel.com/llm-api/profile/message");

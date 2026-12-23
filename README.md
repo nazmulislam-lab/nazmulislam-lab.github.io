@@ -23,7 +23,7 @@ Change a fact there, run `node scripts/build.mjs`, commit, and push to `main`. R
 | Skills | `skills` (languages, tools, and systems in the About column) |
 | Agent skills | `agentSkills`. Each item is `{ "name", "summary", "url" }`. Optional `links` is `[{ "label", "href" }]` when a skill needs more than one button. The Projects page section is `work.html#skills`. |
 | Projects | `projects` (`image` is the card preview). Research and open-source quantum work stays here. The Projects page section is `work.html#projects`. |
-| Explorations | `sideProjects`. Personal and hobby builds, same card fields as `projects`. The Projects page section is `work.html#side-projects`, placed after Projects. The visible heading is Explorations. |
+| Web and desktop apps | `sideProjects`. Personal and hobby builds, same card fields as `projects`. The Projects page section is `work.html#side-projects`, placed after Projects. The visible heading is Web and desktop apps (formerly Explorations; the anchor stays #side-projects). |
 | Email, GitHub, LinkedIn, X, Google Scholar | `contact`. LinkedIn is `https://www.linkedin.com/in/nazmul87/`. X is `contact.x` (`https://x.com/nzml087`) and `contact.xLabel` (`@nzml087`). A social button hides if its URL is empty. `scholar` is the Google Scholar profile URL. |
 | Hobbies, hometown, gallery | `beyond` (the section hides until something is filled) |
 | Suggested chat questions and the “I don’t know” line | `chat` |
