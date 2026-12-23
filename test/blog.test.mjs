@@ -278,7 +278,8 @@ console.log("blog markdown ok");
 
 {
   const community = readFileSync(new URL("../community.html", import.meta.url), "utf8");
-  for (const name of ["AI fluency", "AI generalist", "Mechatronics"]) {
+  for (const name of ["AI fluency", "AI generalist"]) {
     assert.ok(community.includes(`<li>${name}</li>`), `Community lists ${name}`);
   }
 }
+assert.ok(!readFileSync(new URL("../community.html", import.meta.url), "utf8").includes("<li>Mechatronics</li>"));
