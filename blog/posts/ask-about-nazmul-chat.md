@@ -26,10 +26,11 @@ I wanted anyone to be able to ask a question in their own words and get a short,
 
 Normally, using an AI API needs a secret key, a bit like a password that proves you're allowed in. If I put that key in my website, anyone could copy it and use the AI on my account. So the key never comes to my site. Instead, I set up a special address on Exindel made just for this chat. My site sends only the visitor's question, with the last few messages of the chat so the AI can follow along. Exindel's server holds the key and my fact sheet, does the AI work on its side, and sends back only the answer.
 
-Two things stop people from misusing that address:
+Could someone who finds that address use it too? Yes, in a limited way, and that's fine. Here is what protects it:
 
-- **It only answers my site.** The address only works for requests that come from my website, nazmulislam-lab.github.io. Another website can't borrow it for its own chat.
-- **It has limits.** Each visitor can ask 6 questions a minute and 100 a day, and the whole chat answers at most 1,000 questions a day. That keeps it free and fair, and stops anyone from overloading it.
+- **The key stays hidden.** Whoever calls the address only gets answers from the chat, never the key behind it. The key never leaves Exindel's server.
+- **Other websites can't easily borrow it.** Web browsers only let my website, nazmulislam-lab.github.io, call that address. Another site can't simply put my chat on its own pages. Someone who writes their own program could still send it questions directly, so this alone isn't enough.
+- **It has limits.** Each visitor can ask 6 questions a minute and 100 a day, and the whole chat answers at most 1,000 questions a day. So even if someone uses the address directly, they can't overload it. At worst, the chat stops answering until the next day once the daily total is used up.
 
 **Why it respects privacy.** The conversation only lives in the visitor's open browser page. When they close the page, it's gone. Exindel doesn't store the questions or answers.
 
