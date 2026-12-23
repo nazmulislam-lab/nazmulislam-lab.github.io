@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { canonicalCategory, chooseCover, coverUrl, dropDuplicateTitle, homeFeed, homeFeedHtml, isUpdate, markdownToHtml, newsHref, newsPosts } from "../js/blog.js";
+import { canonicalCategory, chooseCover, listCover, coverUrl, dropDuplicateTitle, homeFeed, homeFeedHtml, isUpdate, markdownToHtml, newsHref, newsPosts } from "../js/blog.js";
 
 const post = readFileSync(new URL("../blog/posts/stop-slop-humanizer.md", import.meta.url), "utf8");
 const title = "Two Claude skills that fix how AI writes my emails";
@@ -313,3 +313,6 @@ assert.ok(!readFileSync(new URL("../community.html", import.meta.url), "utf8").i
   assert.match(workHtml, /srcset="assets\/projects\/stillness-poster\.webp"/);
   assert.match(readFileSync(new URL("../profile.txt", import.meta.url), "utf8"), /Stillness/);
 }
+
+assert.equal(listCover({ title: "A post", category: "Posts", markdown: "![diagram](../assets/blog/x.svg)" }), null);
+assert.ok(listCover({ title: "A news item", category: "News", image: "assets/blog/qwc-2026.webp" }));
