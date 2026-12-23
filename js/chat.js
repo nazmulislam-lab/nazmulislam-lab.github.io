@@ -1,6 +1,16 @@
 import { answerQuestion } from "./retrieve.js";
 
-const LLM_TIMEOUT_MS = 8000;
+const LLM_TIMEOUT_MS = 20000;
+const HISTORY_TURNS = 6;
+
+// The chat's one setting is chat.llm.endpoint in data/profile.json: the https
+// address of the Exindel endpoint. Leave it empty and the chat answers from the
+// site only. Never put an API key in the site. See docs/ask-endpoint.md.
+export function chatEndpoint(profile) {
+  const llm = (profile && profile.chat && profile.chat.llm) || {};
+  const endpoint = String(llm.endpoint || "").trim();
+  return /^https:\/\/[^\s]+$/i.test(endpoint) ? endpoint : "";
+}
 
 export function initChat(profile) {
   const root = document.querySelector("[data-ask]");
@@ -16,6 +26,14 @@ export function initChat(profile) {
   const launcher = root.querySelector(".ask-launch");
 
   let lastFocus = null;
+  const endpoint = chatEndpoint(profile);
+  const history = [];
+  const note = root.querySelector("[data-ask-note]");
+  if (note) {
+    note.textContent = endpoint
+      ? "Answers come from Nazmul’s site and an AI assistant on Exindel, and they can be wrong. Your question is sent to Exindel to answer it."
+      : "Answers come from Nazmul’s site and run in your browser. They can be wrong.";
+  }
 
   function setOpen(open) {
     panel.hidden = !open;
@@ -51,18 +69,33 @@ export function initChat(profile) {
     input.value = "";
 
     const local = answerQuestion(profile, question);
-    const message = addMessage("assistant", local.text);
-    const llm = profile.chat && profile.chat.llm;
-    if (!(llm && llm.enabled && llm.endpoint)) return;
-    askLlm(llm.endpoint, question, local.text, profile)
+    const priorTurns = history.slice(-HISTORY_TURNS * 2);
+    history.push({ role: "user", text: question });
+
+    if (!endpoint) {
+      const text = local.confident ? local.text : `${local.text} ${profile.chat.comingSoon || ""}`.trim();
+      addMessage("assistant", text);
+      history.push({ role: "assistant", text });
+      return;
+    }
+
+    const first = local.confident ? local.text : (profile.chat.thinking || "Thinking…");
+    const message = addMessage("assistant", first);
+    const setBody = (text) => {
+      const body = message.querySelector(".ask-msg-body");
+      body.replaceChildren();
+      appendRichText(body, text);
+      log.scrollTop = log.scrollHeight;
+    };
+    askLlm(endpoint, question, priorTurns, local.text, profile)
       .then((remote) => {
-        if (!remote || remote === local.text) return;
-        const body = message.querySelector(".ask-msg-body");
-        body.replaceChildren();
-        appendRichText(body, remote);
+        setBody(remote);
+        history.push({ role: "assistant", text: remote });
       })
       .catch(() => {
-        /* Keep the local answer when the proxy is unset, blocked, or down. */
+        const text = local.confident ? local.text : `${local.text} ${profile.chat.unavailable || ""}`.trim();
+        setBody(text);
+        history.push({ role: "assistant", text });
       });
   }
 
@@ -124,7 +157,7 @@ export function initChat(profile) {
   });
 }
 
-async function askLlm(endpoint, question, context, profile) {
+async function askLlm(endpoint, question, history, context, profile) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
   try {
@@ -134,6 +167,7 @@ async function askLlm(endpoint, question, context, profile) {
       signal: controller.signal,
       body: JSON.stringify({
         question,
+        history,
         context,
         profile
       })

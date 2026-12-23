@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { answerQuestion } from "../js/retrieve.js";
+import { chatEndpoint } from "../js/chat.js";
 
 const profile = JSON.parse(readFileSync(new URL("../data/profile.json", import.meta.url), "utf8"));
 
@@ -58,8 +59,12 @@ assert.match(projectList, /Explorations:/);
 assert.doesNotMatch(projectList, /Side projects/);
 assert.match(answerQuestion(profile, "What are his explorations?").text, /Explorations:|Multi Agent System/);
 
-assert.equal(profile.chat.llm.enabled, false);
 assert.equal(profile.chat.llm.endpoint, "");
+assert.equal(chatEndpoint(profile), "");
+assert.equal(chatEndpoint({ chat: { llm: { endpoint: "https://exindel.com/api/ask" } } }), "https://exindel.com/api/ask");
+assert.equal(chatEndpoint({ chat: { llm: { endpoint: "http://insecure.example/ask" } } }), "");
+assert.ok(profile.chat.comingSoon && profile.chat.unavailable);
+assert.doesNotMatch(JSON.stringify(profile), /api[_-]?key"\s*:\s*"[^"]+"/i);
 assert.equal(profile.contact.whatsapp, undefined);
 assert.equal(profile.contact.whatsappLabel, undefined);
 for (const question of ["How can I contact him?", "What is his WhatsApp?", "What is his phone number?"]) {

@@ -884,7 +884,10 @@
     "scholarLabel": "Google Scholar profile"
   },
   "chat": {
-    "greeting": "Hi! Ask anything about Nazmul’s research, past jobs or projects. Answers come from his CV and run in your browser.",
+    "greeting": "Hi! Ask anything about Nazmul’s research, past jobs or projects.",
+    "comingSoon": "General questions will work once the Exindel assistant is connected. That’s coming soon.",
+    "thinking": "Thinking…",
+    "unavailable": "The Exindel assistant didn’t answer just now, so this answer comes from the site only.",
     "suggestions": [
       "Where does he study?",
       "What did he work on at Medtronic?",
@@ -893,9 +896,8 @@
     ],
     "fallback": "That isn’t in Nazmul’s CV or public profile. Ask where he studies, his advisor and GPA, what he did at Medtronic, Philips, Siemens, and Daffodil, his skills, his papers, his projects, or how to contact him.",
     "llm": {
-      "enabled": false,
       "endpoint": "",
-      "note": "Optional. Set enabled to true and endpoint to a Cloudflare Worker URL that proxies an LLM. Leave disabled to answer only in the browser. Never put an API key in this file."
+      "note": "Set endpoint to the https address of the Exindel chat endpoint (see docs/ask-endpoint.md). Leave endpoint empty to answer from the site only. Never put an API key in this file."
     }
   },
   "talks": [],
