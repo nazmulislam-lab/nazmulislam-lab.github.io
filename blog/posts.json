@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "slug": "ask-about-nazmul-chat",
+      "title": "How I built the Ask about Nazmul chat",
+      "date": "2026-12-23",
+      "published": "2026-12-23T12:00:00Z",
+      "category": "Posts",
+      "tags": ["ai", "exindel", "claude"],
+      "file": "posts/ask-about-nazmul-chat.md"
+    },
+    {
       "slug": "optically-pumped-magnetometer",
       "title": "Development of an optically pumped magnetometer with controlled phantom based validation for biomedical signal detection",
       "date": "2026-11",
