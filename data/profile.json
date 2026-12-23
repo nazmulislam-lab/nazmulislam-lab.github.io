@@ -885,19 +885,15 @@
   },
   "chat": {
     "greeting": "Hi! Ask anything about Nazmul’s research, past jobs or projects.",
-    "comingSoon": "General questions will work once the Exindel assistant is connected. That’s coming soon.",
-    "thinking": "Thinking…",
-    "unavailable": "The Exindel assistant didn’t answer just now, so this answer comes from the site only.",
     "suggestions": [
-      "Where does he study?",
-      "What did he work on at Medtronic?",
-      "What projects has he built?",
-      "How can I contact him?"
+      "What does Nazmul research?",
+      "What is his experience with surgical robots?",
+      "What has he published?"
     ],
     "fallback": "That isn’t in Nazmul’s CV or public profile. Ask where he studies, his advisor and GPA, what he did at Medtronic, Philips, Siemens, and Daffodil, his skills, his papers, his projects, or how to contact him.",
     "llm": {
-      "endpoint": "",
-      "note": "Set endpoint to the https address of the Exindel chat endpoint (see docs/ask-endpoint.md). Leave endpoint empty to answer from the site only. Never put an API key in this file."
+      "endpoint": "https://exindel.com/llm-api/profile/message",
+      "note": "The Exindel chat endpoint (see docs/ask-endpoint.md). The server holds the profile and the model key. Never put an API key in this file."
     }
   },
   "talks": [],

@@ -127,21 +127,9 @@ node test/retrieve.test.mjs
 
 ## How the chat works
 
-Ask about Nazmul runs entirely in the browser:
+"Ask about Nazmul" sends each question, with the last few messages, to an endpoint on Exindel and streams the reply into the chat box. The server holds the profile and the model key, so no key is in this repository. The endpoint is `chat.llm.endpoint` in `data/profile.json`; [`docs/ask-endpoint.md`](docs/ask-endpoint.md) describes the request, the reply and the limits. On a local preview the chat streams a fake reply, because the endpoint only answers the live site.
 
-1. `js/main.js` loads `data/profile.json` and fills the page.
-2. `js/chat.js` sends the question to `js/retrieve.js`.
-3. The retriever looks for a specific project name, then for list-style questions (projects, contact, research, papers, skills).
-4. Otherwise it scores each section with phrase matches from `match`, overlapping words, light stemming, and a small typo tolerance.
-5. If nothing scores high enough, it shows `chat.fallback` and the suggested questions stay on screen as chips.
-
-No key is shipped to visitors. `chat.llm.endpoint` is empty, so every answer comes from the site.
-
-## Exindel assistant
-
-To answer general questions too, the chat calls one endpoint on Exindel, which holds the model's API key. Set `chat.llm.endpoint` in `data/profile.json` to that endpoint's https address; that is the only setting. [`docs/ask-endpoint.md`](docs/ask-endpoint.md) describes the request and response the endpoint must handle.
-
-The older Cloudflare Worker example in `workers/` is not used.
+`js/retrieve.js` is the older in-browser answerer. The chat box no longer uses it, but its tests still run. The Cloudflare Worker example in `workers/` is not used.
 
 ## GitHub Pages
 

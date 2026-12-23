@@ -1,58 +1,41 @@
 # Ask about Nazmul: the Exindel endpoint
 
-The chat box on the home page ("Ask about Nazmul") answers from `data/profile.json` in the browser. To also answer general questions, it can call one endpoint on Exindel. That endpoint holds the model's API key. The site never does.
+The chat box on the home page sends questions to one endpoint on Exindel. The server holds Nazmul's profile and the model key. The site never sends an API key or a system message.
 
-## Turn it on
+## Setting
 
-Set one value in `data/profile.json`:
+`chat.llm.endpoint` in `data/profile.json`:
 
 ```json
-"chat": {
-  "llm": {
-    "endpoint": "https://exindel.com/your-chat-endpoint"
-  }
-}
+"chat": { "llm": { "endpoint": "https://exindel.com/llm-api/profile/message" } }
 ```
 
-The address must start with `https://`. Leave it empty to answer from the site only. Then run `node scripts/build.mjs`, commit and push. No API key goes in this repository.
-
-While the endpoint is empty, questions the site can't answer get a short "coming soon" line. If the endpoint errors or takes longer than 20 seconds, the chat shows the site's own answer and says the assistant didn't answer.
+It must start with `https://`. `chat.suggestions` holds the starter questions.
 
 ## Request
 
-`POST` to the endpoint with `Content-Type: application/json`:
+`POST` with only the header `Content-Type: application/json`:
 
 ```json
-{
-  "question": "What did he work on at Medtronic?",
-  "history": [
-    { "role": "user", "text": "Where does he study?" },
-    { "role": "assistant", "text": "He is a PhD candidate at Kent State University..." }
-  ],
-  "context": "The answer the site found on its own, or the fallback line if it found none.",
-  "profile": { "...": "the whole data/profile.json object" }
-}
+{ "messages": [ { "role": "user", "content": "What does Nazmul research?" } ] }
 ```
 
-- `question`: the visitor's question, at most 500 characters.
-- `history`: up to the last 6 questions and answers in this chat, oldest first. `role` is `user` or `assistant`.
-- `context`: the site's own answer, useful as grounding.
-- `profile`: the full profile, so the endpoint needs no copy of its own. The endpoint can ignore it and use a stored copy instead.
+Follow-ups send the last 6 messages, oldest first, with `role` set to `user` for questions and `assistant` for replies. The last one is always `user`. Questions are capped at 500 characters.
 
-## Response
+## Reply
 
-`200` with JSON:
+- `200`: plain text, streamed. The chat reads it with `response.body.getReader()` and shows it as it arrives.
+- Any other status: JSON. The chat shows `error.message`.
+- If the request itself fails, or no message comes back, the chat shows "The chat is not available right now."
 
-```json
-{ "answer": "Plain text. Links and email addresses in it become clickable." }
-```
+## How the chat behaves
 
-Any other status, or a missing or empty `answer`, counts as a failure and the site falls back to its own answer.
+- It shows "Thinking..." right away and turns off Send and the starter questions until the reply finishes.
+- It shows every question and reply with `textContent`, never as HTML.
+- It keeps the conversation in memory only, so a reload clears it.
+- On `localhost`, `127.0.0.1` or a file preview, the browser blocks the endpoint, so the chat streams a fake reply instead.
+- Under the box: "AI answers can be wrong. They run on Exindel's server and aren't stored."
 
-## What the endpoint should do
+## Limits on the server
 
-- Keep the API key on the server.
-- Allow CORS from `https://nazmulislam-lab.github.io` only (and `http://localhost` / `http://127.0.0.1` for local preview). Answer the `OPTIONS` preflight.
-- Rate-limit by visitor (for example 10 questions a minute per IP) and cap the answer length.
-- Answer questions about Nazmul only from the profile and say so when something isn't in it. Keep general questions short. Never invent jobs, papers or dates.
-- Describe Exindel as Nazmul's free lab for AI and Physical AI, not a business. His free community lessons came before Exindel existed, so don't present them as part of it.
+6 questions a minute and 100 a day per visitor, 1,000 a day in total. The endpoint only answers requests from `https://nazmulislam-lab.github.io`. Don't run automated tests against it.

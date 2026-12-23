@@ -1,15 +1,96 @@
-import { answerQuestion } from "./retrieve.js";
+// "Ask about Nazmul" chat. Questions go to the Exindel endpoint set in
+// data/profile.json (chat.llm.endpoint). The server already holds the profile
+// and the model key; the site never sends a key or a system message.
+// See docs/ask-endpoint.md for the request and reply.
 
-const LLM_TIMEOUT_MS = 20000;
-const HISTORY_TURNS = 6;
+export const MAX_QUESTION = 500;
+export const HISTORY_MESSAGES = 6;
+export const UNAVAILABLE = "The chat is not available right now.";
+const THINKING = "Thinking...";
+const REQUEST_TIMEOUT_MS = 90000;
 
-// The chat's one setting is chat.llm.endpoint in data/profile.json: the https
-// address of the Exindel endpoint. Leave it empty and the chat answers from the
-// site only. Never put an API key in the site. See docs/ask-endpoint.md.
 export function chatEndpoint(profile) {
   const llm = (profile && profile.chat && profile.chat.llm) || {};
   const endpoint = String(llm.endpoint || "").trim();
   return /^https:\/\/[^\s]+$/i.test(endpoint) ? endpoint : "";
+}
+
+// The last few messages, oldest first, ending with the visitor's question.
+export function recentMessages(history) {
+  return history.slice(-HISTORY_MESSAGES).map((m) => ({ role: m.role, content: m.content }));
+}
+
+// Sends the messages and streams the reply into onText(fullTextSoFar).
+// Resolves to { ok: true, text } or { ok: false, message }.
+export async function sendChat(endpoint, messages, onText, fetchImpl = fetch) {
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : null;
+  try {
+    let response;
+    try {
+      response = await fetchImpl(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages }),
+        signal: controller ? controller.signal : undefined
+      });
+    } catch {
+      return { ok: false, message: UNAVAILABLE };
+    }
+    if (response.status !== 200) {
+      let message = "";
+      try {
+        const data = await response.json();
+        message = data && data.error && typeof data.error.message === "string" ? data.error.message.trim() : "";
+      } catch {
+        message = "";
+      }
+      return { ok: false, message: message || UNAVAILABLE };
+    }
+    let text = "";
+    if (response.body && typeof response.body.getReader === "function") {
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        text += decoder.decode(value, { stream: true });
+        onText(text);
+      }
+      text += decoder.decode();
+    } else {
+      text = await response.text();
+    }
+    text = text.trim();
+    if (!text) return { ok: false, message: UNAVAILABLE };
+    onText(text);
+    return { ok: true, text };
+  } catch {
+    return { ok: false, message: UNAVAILABLE };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+// On a local preview the browser blocks the real endpoint, so stream a fake reply.
+function fakeFetch() {
+  const words = "This is a sample reply for local preview. On the live site the answer comes from Exindel.".split(" ");
+  const stream = new ReadableStream({
+    async start(controller) {
+      const encoder = new TextEncoder();
+      for (const word of words) {
+        await new Promise((resolve) => setTimeout(resolve, 60));
+        controller.enqueue(encoder.encode(`${word} `));
+      }
+      controller.close();
+    }
+  });
+  return Promise.resolve(new Response(stream, { status: 200, headers: { "Content-Type": "text/plain" } }));
+}
+
+function isLocalPreview() {
+  const host = typeof location === "undefined" ? "" : location.hostname;
+  return host === "localhost" || host === "127.0.0.1" || host === "[::1]" || (typeof location !== "undefined" && location.protocol === "file:");
 }
 
 export function initChat(profile) {
@@ -22,18 +103,17 @@ export function initChat(profile) {
   const chips = root.querySelector(".ask-chips");
   const form = root.querySelector(".ask-form");
   const input = root.querySelector(".ask-input");
+  const send = form.querySelector('button[type="submit"]');
   const closeBtn = root.querySelector(".ask-close");
   const launcher = root.querySelector(".ask-launch");
 
-  let lastFocus = null;
   const endpoint = chatEndpoint(profile);
+  const local = isLocalPreview();
   const history = [];
-  const note = root.querySelector("[data-ask-note]");
-  if (note) {
-    note.textContent = endpoint
-      ? "Answers come from Nazmul’s site and an AI assistant on Exindel, and they can be wrong. Your question is sent to Exindel to answer it."
-      : "Answers come from Nazmul’s site and run in your browser. They can be wrong.";
-  }
+  let busy = false;
+  let lastFocus = null;
+
+  input.maxLength = MAX_QUESTION;
 
   function setOpen(open) {
     panel.hidden = !open;
@@ -47,6 +127,13 @@ export function initChat(profile) {
     }
   }
 
+  function setBusy(value) {
+    busy = value;
+    send.disabled = value;
+    for (const chip of chips.querySelectorAll("button")) chip.disabled = value;
+    log.setAttribute("aria-busy", value ? "true" : "false");
+  }
+
   function addMessage(role, text) {
     const item = document.createElement("div");
     item.className = `ask-msg ask-msg-${role}`;
@@ -55,48 +142,40 @@ export function initChat(profile) {
     label.textContent = role === "user" ? "You" : "About Nazmul";
     const body = document.createElement("div");
     body.className = "ask-msg-body";
-    appendRichText(body, text);
+    body.textContent = text;
     item.append(label, body);
     log.append(item);
     log.scrollTop = log.scrollHeight;
-    return item;
+    return body;
   }
 
-  function ask(raw) {
-    const question = String(raw || "").trim();
-    if (!question) return;
+  async function ask(raw) {
+    const question = String(raw || "").trim().slice(0, MAX_QUESTION);
+    if (!question || busy) return;
     addMessage("user", question);
     input.value = "";
+    history.push({ role: "user", content: question });
 
-    const local = answerQuestion(profile, question);
-    const priorTurns = history.slice(-HISTORY_TURNS * 2);
-    history.push({ role: "user", text: question });
-
-    if (!endpoint) {
-      const text = local.confident ? local.text : `${local.text} ${profile.chat.comingSoon || ""}`.trim();
-      addMessage("assistant", text);
-      history.push({ role: "assistant", text });
+    const body = addMessage("assistant", THINKING);
+    if (!endpoint && !local) {
+      body.textContent = UNAVAILABLE;
+      history.pop();
       return;
     }
 
-    const first = local.confident ? local.text : (profile.chat.thinking || "Thinking…");
-    const message = addMessage("assistant", first);
-    const setBody = (text) => {
-      const body = message.querySelector(".ask-msg-body");
-      body.replaceChildren();
-      appendRichText(body, text);
+    setBusy(true);
+    const result = await sendChat(endpoint, recentMessages(history), (text) => {
+      body.textContent = text;
       log.scrollTop = log.scrollHeight;
-    };
-    askLlm(endpoint, question, priorTurns, local.text, profile)
-      .then((remote) => {
-        setBody(remote);
-        history.push({ role: "assistant", text: remote });
-      })
-      .catch(() => {
-        const text = local.confident ? local.text : `${local.text} ${profile.chat.unavailable || ""}`.trim();
-        setBody(text);
-        history.push({ role: "assistant", text });
-      });
+    }, local ? fakeFetch : fetch);
+    if (result.ok) {
+      history.push({ role: "assistant", content: result.text });
+    } else {
+      body.textContent = result.message;
+      history.pop();
+    }
+    setBusy(false);
+    input.focus();
   }
 
   addMessage("assistant", profile.chat.greeting);
@@ -155,52 +234,4 @@ export function initChat(profile) {
       first.focus();
     }
   });
-}
-
-async function askLlm(endpoint, question, history, context, profile) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({
-        question,
-        history,
-        context,
-        profile
-      })
-    });
-    if (!response.ok) throw new Error("llm");
-    const data = await response.json();
-    if (!data || typeof data.answer !== "string" || !data.answer.trim()) {
-      throw new Error("empty");
-    }
-    return data.answer.trim();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-function appendRichText(container, text) {
-  const parts = String(text).split(/(https?:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]{2,})/gi);
-  for (const part of parts) {
-    if (!part) continue;
-    if (/^https?:\/\//i.test(part)) {
-      const link = document.createElement("a");
-      link.href = part;
-      link.textContent = part;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      container.append(link);
-    } else if (/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(part)) {
-      const link = document.createElement("a");
-      link.href = `mailto:${part}`;
-      link.textContent = part;
-      container.append(link);
-    } else {
-      container.append(document.createTextNode(part));
-    }
-  }
 }

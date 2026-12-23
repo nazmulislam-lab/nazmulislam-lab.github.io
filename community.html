@@ -154,6 +154,38 @@
       <nav class="footer-social" data-footer-social aria-label="Social profiles"></nav>
     </footer>
 
+    <div class="ask" data-ask>
+      <button class="ask-launch" type="button" aria-expanded="false" aria-controls="ask-panel">
+        <span class="ask-mark" data-icon="chat"></span>
+        <span class="ask-launch-label">Ask about Nazmul</span>
+      </button>
+      <section id="ask-panel" class="ask-panel" hidden role="dialog" aria-modal="true" aria-labelledby="ask-title">
+        <header class="ask-head">
+          <div>
+            <h2 id="ask-title">Ask about Nazmul</h2>
+            <p>Ask about his research, work and projects.</p>
+          </div>
+          <button class="ask-close" type="button" aria-label="Close chat">Close</button>
+        </header>
+        <div class="ask-log" aria-live="polite"></div>
+        <div class="ask-chips"></div>
+        <form class="ask-form">
+          <label class="visually-hidden" for="ask-input">Your question</label>
+          <input
+            id="ask-input"
+            class="ask-input"
+            type="text"
+            name="question"
+            maxlength="500"
+            placeholder="Ask a question"
+            autocomplete="off"
+          />
+          <button class="button button-primary" type="submit">Send</button>
+        </form>
+        <p class="ask-note">AI answers can be wrong. They run on Exindel's server and aren't stored.</p>
+      </section>
+    </div>
+
     <script type="module" src="js/main.js"></script>
   </body>
 </html>
