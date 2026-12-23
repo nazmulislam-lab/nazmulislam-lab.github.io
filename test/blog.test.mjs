@@ -156,6 +156,10 @@ assert.match(community, /id="services"/);
 assert.match(community, /id="lessons"/);
 assert.ok(community.indexOf('id="services"') < community.indexOf('id="lessons"'));
 assert.equal((community.match(/data-video-id=/g) || []).length, 7);
+assert.doesNotMatch(community, /mailto:/);
+assert.match(community, /id="request"/);
+assert.match(community, /data-copy-email/);
+assert.match(community, /data-calendly/);
 assert.match(home, /<a href="community.html">Community<\/a>/);
 assert.match(work, /<a href="community.html">Community<\/a>/);
 

@@ -11,6 +11,7 @@ const isCommunityPage = document.body.dataset.page === "community";
 
 if (isCommunityPage) {
   initVideoClicks("[data-video-grid]");
+  initCopyEmail();
 } else if (!isWorkPage) {
   redirectWorkHashes();
   loadHomeNews();
@@ -73,6 +74,33 @@ function renderHomeFeed(items) {
   }
   section.hidden = false;
   root.innerHTML = homeFeedHtml(items);
+}
+
+function initCopyEmail() {
+  const button = document.querySelector("[data-copy-email]");
+  const source = document.querySelector("[data-copy-source]");
+  if (!button || !source) return;
+  const label = button.textContent;
+  const done = (text) => {
+    button.textContent = text;
+    setTimeout(() => { button.textContent = label; }, 2000);
+  };
+  button.addEventListener("click", () => {
+    const value = source.textContent.trim();
+    const selectIt = () => {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      done("Selected, press Ctrl+C");
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(value).then(() => done("Copied"), selectIt);
+    } else {
+      selectIt();
+    }
+  });
 }
 
 function initFeedVideo() {
