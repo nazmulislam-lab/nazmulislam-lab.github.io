@@ -5,4 +5,5 @@ EDUCATION: MSc Computer Science and Engineering, BRAC University, 2022, CGPA 4.0
 PAPERS: optically pumped magnetometer for biomedical signals (Sensors and Actuators A, 2026); explainable AI for viral pneumonia and COVID-19 (Healthcare, 2023); vision transformers for kidney cyst, stone and tumor in CT (Scientific Reports, 2022); joint orthoses and a breathing-assistance wearable (ASME DMD, 2025 and 2026).
 SKILLS: Python, C/C++, JavaScript, TypeScript, MATLAB, TensorFlow, Keras, scikit-learn, React, Node.js, AI agents, local LLMs, Arduino, CT, PET-CT and surgical robot systems.
 RECENT: NSF I-Corps Quantum+X with the Q BioSense team, and Quantum World Congress, both 2026.
+COMMUNITY: free teaching alongside the PhD: Python A to Z, a seven-part beginner course taught free in Bangla for the December 2023 batch (on YouTube). Offers free lessons, talks and student guidance on request, including AI fluency and AI generalist classes he can give on request but has not taught yet (see the Community Impact page).
 CONTACT: the Contact section has the email address and a link to book a 30-minute chat. The CV is available on request.

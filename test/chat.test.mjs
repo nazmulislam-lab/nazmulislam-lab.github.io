@@ -99,4 +99,15 @@ for (const page of ["index.html", "work.html", "community.html", "blog/index.htm
   assert.match(html, /<span class="ask-launch-label">Ask about Nazmul<\/span>/, page);
 }
 
+// Classes listed on Community must also be in profile.txt, so the chat knows them.
+{
+  const community = readFileSync(new URL("../community.html", import.meta.url), "utf8");
+  const block = community.split('class="community-classes"')[1] || "";
+  const classes = [...block.split("</ul>")[0].matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]);
+  const text = profileText.toString("utf8");
+  for (const name of classes) assert.ok(text.includes(name), `profile.txt mentions ${name}`);
+}
+
+assert.match(profileText.toString("utf8"), /AI generalist classes he can give on request but has not taught yet/);
+
 console.log("chat tests passed");
