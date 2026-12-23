@@ -293,7 +293,8 @@ assert.ok(!readFileSync(new URL("../community.html", import.meta.url), "utf8").i
   const posts = JSON.parse(readFileSync(new URL("../blog/posts.json", import.meta.url), "utf8")).posts;
   assert.ok(posts.some((p) => p.slug === "ask-about-nazmul-chat" && p.file === "posts/ask-about-nazmul-chat.md"));
   const workHtml = readFileSync(new URL("../work.html", import.meta.url), "utf8");
-  assert.match(workHtml, /href="blog\/post\.html\?slug=ask-about-nazmul-chat"/);
+  assert.doesNotMatch(workHtml, /slug=ask-about-nazmul-chat/);
+  assert.match(workHtml, /class="project-grid featured-grid"/);
   const profileTxt = readFileSync(new URL("../profile.txt", import.meta.url), "utf8");
   assert.match(profileTxt, /Ask about Nazmul chat/);
 }
