@@ -208,7 +208,7 @@ function certLabel(item) {
   let tail = "";
   if (issuer && place) tail = `${issuer} (${place})`;
   else if (issuer) tail = issuer;
-  else if (place) tail = `(${place})`;
+  else if (place) return `${item.title} (${place})`;
   return tail ? `${item.title}, ${tail}` : item.title;
 }
 
