@@ -884,18 +884,16 @@
     "scholarLabel": "Google Scholar profile"
   },
   "chat": {
-    "greeting": "Hi! Ask anything about Nazmul’s research, past jobs or projects. Answers come from his CV and run in your browser.",
+    "greeting": "Hi! Ask anything about Nazmul’s research, past jobs or projects.",
     "suggestions": [
-      "Where does he study?",
-      "What did he work on at Medtronic?",
-      "What projects has he built?",
-      "How can I contact him?"
+      "What does Nazmul research?",
+      "What is his experience with surgical robots?",
+      "What has he published?"
     ],
     "fallback": "That isn’t in Nazmul’s CV or public profile. Ask where he studies, his advisor and GPA, what he did at Medtronic, Philips, Siemens, and Daffodil, his skills, his papers, his projects, or how to contact him.",
     "llm": {
-      "enabled": false,
-      "endpoint": "",
-      "note": "Optional. Set enabled to true and endpoint to a Cloudflare Worker URL that proxies an LLM. Leave disabled to answer only in the browser. Never put an API key in this file."
+      "endpoint": "https://exindel.com/llm-api/profile/message",
+      "note": "The Exindel chat endpoint (see docs/ask-endpoint.md). The server holds the profile and the model key. Never put an API key in this file."
     }
   },
   "talks": [],

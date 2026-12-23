@@ -22,10 +22,8 @@ loadProfile()
   .then((profile) => {
     if (isWorkPage) renderWorkPage(profile);
     else if (isCommunityPage) renderCommunityPage(profile);
-    else {
-      renderProfile(profile);
-      initChat(profile);
-    }
+    else renderProfile(profile);
+    initChat(profile);
     if (status) status.hidden = true;
   })
   .catch(() => {

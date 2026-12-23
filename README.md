@@ -127,35 +127,9 @@ node test/retrieve.test.mjs
 
 ## How the chat works
 
-Ask about Nazmul runs entirely in the browser:
+"Ask about Nazmul" sends each question, with the last few messages, to an endpoint on Exindel and streams the reply into the chat box. The server holds the profile and the model key, so no key is in this repository. The endpoint is `chat.llm.endpoint` in `data/profile.json`; [`docs/ask-endpoint.md`](docs/ask-endpoint.md) describes the request, the reply and the limits. On a local preview the chat streams a fake reply, because the endpoint only answers the live site.
 
-1. `js/main.js` loads `data/profile.json` and fills the page.
-2. `js/chat.js` sends the question to `js/retrieve.js`.
-3. The retriever looks for a specific project name, then for list-style questions (projects, contact, research, papers, skills).
-4. Otherwise it scores each section with phrase matches from `match`, overlapping words, light stemming, and a small typo tolerance.
-5. If nothing scores high enough, it shows `chat.fallback` and the suggested questions stay on screen as chips.
-
-No key is shipped to visitors. `chat.llm.enabled` is `false` and `chat.llm.endpoint` is empty.
-
-## Optional AI backend
-
-The chat answers in the browser by default. No key is required, and nothing is called until you opt in.
-
-To put a model behind it, deploy [`workers/ask-nazmul.js`](workers/ask-nazmul.js) on the Cloudflare Workers free tier. The worker calls an OpenAI-compatible chat API, grounds the model on the profile JSON the page sends, allows `https://nazmulislam-lab.github.io` (plus localhost for a local preview), and allows 10 questions per minute per IP. The API key stays in a Worker secret.
-
-1. Install Wrangler if you do not have it: `npm install -g wrangler` (or use `npx wrangler`).
-2. Log in: `npx wrangler login`.
-3. From the `workers/` folder, copy the example config: `cp wrangler.toml.example wrangler.toml`.
-4. Store the key (this does not go in git): `npx wrangler secret put LLM_API_KEY`.
-5. Optional: in `wrangler.toml`, change `LLM_BASE_URL`, `LLM_MODEL`, or `ALLOWED_ORIGIN`. The default model URL is `https://api.openai.com/v1` and the default model is `gpt-4o-mini`.
-6. Deploy: `npx wrangler deploy`.
-7. Copy the `https://….workers.dev` URL from the deploy output.
-8. In `data/profile.json`, set `chat.llm.enabled` to `true` and `chat.llm.endpoint` to that URL.
-9. Commit and push `data/profile.json` only. Do not commit `wrangler.toml` if it has account-specific values, and never put the API key in the profile file.
-
-The page shows the local answer immediately. If the endpoint is empty, `enabled` is false, the worker returns an error, the rate limit trips, or the request times out, that local answer stays. Set `enabled` back to `false` to stop calling the worker.
-
-The worker accepts `POST` JSON `{ "question", "context", "profile" }` and returns `{ "answer" }`.
+`js/retrieve.js` is the older in-browser answerer. The chat box no longer uses it, but its tests still run. The Cloudflare Worker example in `workers/` is not used.
 
 ## GitHub Pages
 

@@ -1598,3 +1598,16 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
 .hero-lab { margin: 0.6rem 0 0; max-width: 40rem; color: var(--muted); }
 
 .hero-lab a { color: var(--ink); }
+
+.ask-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.ask-form .button:disabled,
+.ask-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}

@@ -1,5 +1,6 @@
 import { initChrome } from "./chrome.js";
 import { paintIcons, renderFooterSocial } from "./icons.js";
+import { initChat } from "./chat.js";
 
 const WORDS_PER_MINUTE = 200;
 
@@ -591,6 +592,7 @@ function initBlogPage() {
         rssHref: "../feed.xml",
         assetPrefix: "../"
       });
+      initChat(profile);
     })
     .catch(() => {});
 
