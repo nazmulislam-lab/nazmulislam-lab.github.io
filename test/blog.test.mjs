@@ -275,3 +275,10 @@ assert.equal(
 );
 
 console.log("blog markdown ok");
+
+{
+  const community = readFileSync(new URL("../community.html", import.meta.url), "utf8");
+  for (const name of ["AI fluency", "AI generalist", "Mechatronics"]) {
+    assert.ok(community.includes(`<li>${name}</li>`), `Community lists ${name}`);
+  }
+}
