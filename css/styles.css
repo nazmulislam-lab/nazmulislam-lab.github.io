@@ -1574,3 +1574,5 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
   .job-dates { text-align: left; margin-top: 0; padding-right: 0; }
   .job-body { margin-left: 0.4rem; }
 }
+
+.community-more { margin: 1.2rem 0 0; }

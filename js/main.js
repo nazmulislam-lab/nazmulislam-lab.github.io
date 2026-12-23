@@ -7,8 +7,11 @@ initChrome();
 
 const status = document.querySelector("[data-status]");
 const isWorkPage = document.body.dataset.page === "work";
+const isCommunityPage = document.body.dataset.page === "community";
 
-if (!isWorkPage) {
+if (isCommunityPage) {
+  initVideoClicks("[data-video-grid]");
+} else if (!isWorkPage) {
   redirectWorkHashes();
   loadHomeNews();
   initFeedVideo();
@@ -17,6 +20,7 @@ if (!isWorkPage) {
 loadProfile()
   .then((profile) => {
     if (isWorkPage) renderWorkPage(profile);
+    else if (isCommunityPage) renderCommunityPage(profile);
     else {
       renderProfile(profile);
       initChat(profile);
@@ -72,7 +76,11 @@ function renderHomeFeed(items) {
 }
 
 function initFeedVideo() {
-  const section = document.querySelector("[data-home-feed]");
+  initVideoClicks("[data-home-feed]");
+}
+
+function initVideoClicks(selector) {
+  const section = document.querySelector(selector);
   if (!section) return;
   section.addEventListener("click", (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -237,6 +245,15 @@ function renderWorkPage(profile) {
   renderProjectGroup("[data-side-projects-section]", "[data-side-projects]", "[data-nav-side-projects]", profile.sideProjects);
   renderAgentSkills(profile.agentSkills);
   syncWorkNav(profile);
+  renderFooterSocial(document.querySelector("[data-footer-social]"), profile, { rssHref: "feed.xml" });
+  paintIcons(document);
+  initReveal();
+}
+
+function renderCommunityPage(profile) {
+  const person = profile.person || {};
+  setText("[data-given]", person.givenName);
+  setText("[data-year]", String(new Date().getFullYear()));
   renderFooterSocial(document.querySelector("[data-footer-social]"), profile, { rssHref: "feed.xml" });
   paintIcons(document);
   initReveal();
