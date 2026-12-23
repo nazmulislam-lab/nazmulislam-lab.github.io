@@ -9,6 +9,13 @@ export const UNAVAILABLE = "The chat is not available right now.";
 const THINKING = "Thinking...";
 const REQUEST_TIMEOUT_MS = 90000;
 
+export const DEFAULT_LABEL = "Ask about Nazmul";
+
+export function chatLabel(profile) {
+  const label = profile && profile.chat && profile.chat.label;
+  return typeof label === "string" && label.trim() ? label.trim().slice(0, 40) : DEFAULT_LABEL;
+}
+
 export function chatEndpoint(profile) {
   const llm = (profile && profile.chat && profile.chat.llm) || {};
   const endpoint = String(llm.endpoint || "").trim();
@@ -114,6 +121,16 @@ export function initChat(profile) {
   let lastFocus = null;
 
   input.maxLength = MAX_QUESTION;
+
+  // The button and panel title come from profile.json (chat.label), so the
+  // name can be changed in one place. The HTML keeps the same words as a
+  // fallback for when the script hasn't run yet.
+  const name = chatLabel(profile);
+  const launchLabel = root.querySelector(".ask-launch-label");
+  const title = root.querySelector("#ask-title");
+  if (launchLabel) launchLabel.textContent = name;
+  if (title) title.textContent = name;
+  launcher.setAttribute("aria-label", name);
 
   function setOpen(open) {
     panel.hidden = !open;
