@@ -292,3 +292,11 @@ assert.ok(!readFileSync(new URL("../community.html", import.meta.url), "utf8").i
   const profileTxt = readFileSync(new URL("../profile.txt", import.meta.url), "utf8");
   assert.match(profileTxt, /Ask about Nazmul chat/);
 }
+
+{
+  const workHtml = readFileSync(new URL("../work.html", import.meta.url), "utf8");
+  assert.match(workHtml, /id="mobile-apps"/);
+  assert.match(workHtml, /<h3>PlateLens<\/h3>/);
+  assert.match(workHtml, /prefers-reduced-motion: reduce\)" srcset="assets\/projects\/platelens-poster\.webp"/);
+  assert.match(readFileSync(new URL("../profile.txt", import.meta.url), "utf8"), /PlateLens/);
+}

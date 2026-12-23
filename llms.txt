@@ -19,6 +19,7 @@ This site lists that background, his publications, experience, education and tra
 - [Exindel](https://exindel.com/): His free lab for AI and Physical AI, with free AI tools, writing and community lessons
 - [Open source](https://nazmulislam-lab.github.io/work.html#projects): Open-source PennyLane skill in sickn33/agentic-awesome-skills
 - [Explorations](https://nazmulislam-lab.github.io/work.html#side-projects): Public software projects, including multi-agent-system, orca-draw, passport-photo-studio, northstar-reader, Chess_ORCA, and Nazmul-event-talks-app
+- [Mobile apps](https://nazmulislam-lab.github.io/work.html#mobile-apps): PlateLens, an Android calorie and nutrition tracker built with Kotlin and Jetpack Compose
 - [Agent skills](https://nazmulislam-lab.github.io/work.html#skills): Agent skills he has written or contributed to: human-touch, karpathy-guardrails, slide-lessons, video-lessons, and pennylane
 - [Community Impact](https://nazmulislam-lab.github.io/community.html): Free AI and Python lessons, talks for schools and groups, and student guidance on request, and his free community teaching, including a Python course he taught in Bangla on YouTube
 - [Blog](https://nazmulislam-lab.github.io/blog/): Short notes on robotics and medical devices, from the lab and the field
