@@ -130,13 +130,31 @@ for (const headline of [paperNews, "Completed NSF I-Corps Quantum+X with Q BioSe
 }
 assert.equal((primaryNews.match(/<li/g) || []).length, 3);
 assert.equal((dupNews.match(/<li/g) || []).length, 3);
-assert.match(home, /id="side-projects"/);
-assert.match(home, /Side projects/);
+assert.doesNotMatch(home, /id="projects"|id="side-projects"|id="skills"/);
+assert.doesNotMatch(home, /href="#projects"|href="#side-projects"|href="#skills"/);
+assert.match(home, /<a href="work.html"[^>]* data-nav-work>Work<\/a>/);
 assert.doesNotMatch(home, /id="books"|href="#books"|WhatsApp|wa\.me|234-282-9758/);
-assert.match(home, /Multi Agent System/);
-assert.match(home, /PennyLane/);
+
+const work = readFileSync(new URL("../work.html", import.meta.url), "utf8");
+assert.match(work, /<title>Work · Md Nazmul Islam<\/title>/);
+assert.match(work, /id="projects"/);
+assert.match(work, /id="side-projects"/);
+assert.match(work, /id="skills"/);
+assert.match(work, /<h2>Explorations<\/h2>/);
+assert.doesNotMatch(work, /Side projects/);
+assert.match(work, /Multi Agent System/);
+assert.match(work, /PennyLane/);
+assert.match(work, /<a href="work.html"[^>]* data-nav-work aria-current="page">Work<\/a>/);
+assert.match(work, /href="index.html#about"/);
+assert.ok(work.indexOf('id="projects"') < work.indexOf('id="side-projects"'));
+assert.ok(work.indexOf('id="side-projects"') < work.indexOf('id="skills"'));
 
 const blogIndex = readFileSync(new URL("../blog/index.html", import.meta.url), "utf8");
+const blogPost = readFileSync(new URL("../blog/post.html", import.meta.url), "utf8");
+assert.match(blogIndex, /<a href="\.\.\/work\.html">Work<\/a>/);
+assert.match(blogPost, /<a href="\.\.\/work\.html">Work<\/a>/);
+assert.doesNotMatch(blogIndex, /index\.html#projects|index\.html#side-projects|index\.html#skills/);
+assert.doesNotMatch(blogPost, /index\.html#projects|index\.html#side-projects|index\.html#skills/);
 assert.match(blogIndex, /data-blog-filters/);
 assert.match(blogIndex, /data-category="all"[^>]*>All</);
 assert.match(blogIndex, /data-category="News"[^>]*>News</);

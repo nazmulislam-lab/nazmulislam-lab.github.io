@@ -216,7 +216,7 @@ function formatAllProjects(profile) {
   const side = (profile.sideProjects || []).filter((item) => item.available);
   appendProjectLines(lines, research);
   if (side.length) {
-    if (research.length) lines.push("", "Side projects:", "");
+    if (research.length) lines.push("", "Explorations:", "");
     appendProjectLines(lines, side);
   }
   return lines.join("\n");
@@ -404,7 +404,7 @@ function matchProject(profile, q) {
 function isBareProjectList(q) {
   if (!isProjectListQuestion(q)) return false;
   const stripped = q
-    .replace(/\b(projects?|repos?|repositories|repository|github|built|build|made|created|portfolio|apps?|software)\b/g, " ")
+    .replace(/\b(projects?|repos?|repositories|repository|github|built|build|made|created|portfolio|apps?|software|explorations?)\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   const leftover = tokens(stripped);
@@ -412,7 +412,7 @@ function isBareProjectList(q) {
 }
 
 function isProjectListQuestion(q) {
-  return /\b(projects?|repos?|repositories|repository|built|portfolio)\b/.test(q);
+  return /\b(projects?|repos?|repositories|repository|built|portfolio|explorations?)\b/.test(q);
 }
 
 function isContactQuestion(q) {
