@@ -22,7 +22,14 @@ I wanted anyone to be able to ask a question in their own words and get a short,
 
 **How the AI knows about me.** The AI doesn't search the internet or guess. My site has a plain text file called `profile.txt`, a short fact sheet about my jobs, studies, papers and skills. Exindel's server reads that file about once an hour and uses it to answer. When I add something new to the site, like a new paper, I update the fact sheet at the same time, so the chat knows about it within an hour.
 
-**Why it's safe to put on a public site.** Anyone can read the code of a website. So there are no passwords or secret keys in my site's code that someone could copy and misuse. Instead, Exindel's server sets limits on its side: each visitor can ask 6 questions a minute and 100 a day, and the whole chat answers at most 1,000 questions a day. That keeps it free and fair, and stops anyone from overloading it.
+**Why it's safe to put on a public site.** Anyone can read the code of a website. So there are no passwords or secret keys in my site's code that someone could copy and misuse.
+
+Normally, using an AI API needs a secret key, a bit like a password that proves you're allowed in. If I put that key in my website, anyone could copy it and use the AI on my account. So the key never comes to my site. Instead, I set up a special address on Exindel made just for this chat. My site sends only the visitor's question, with the last few messages of the chat so the AI can follow along. Exindel's server holds the key and my fact sheet, does the AI work on its side, and sends back only the answer.
+
+Two things stop people from misusing that address:
+
+- **It only answers my site.** The address only works for requests that come from my website, nazmulislam-lab.github.io. Another website can't borrow it for its own chat.
+- **It has limits.** Each visitor can ask 6 questions a minute and 100 a day, and the whole chat answers at most 1,000 questions a day. That keeps it free and fair, and stops anyone from overloading it.
 
 **Why it respects privacy.** The conversation only lives in the visitor's open browser page. When they close the page, it's gone. Exindel doesn't store the questions or answers.
 
