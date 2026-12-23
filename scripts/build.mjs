@@ -25,7 +25,26 @@ html = fill(html, "interests", (profile.about.interests || []).map((item) => `<l
 html = fill(html, "skills", profile.skills.map((group) => `<div><dt>${escapeHtml(group.group)}</dt><dd>${escapeHtml(group.items.join(", "))}</dd></div>`).join("\n"));
 html = fill(html, "publications", publicationsHtml(profile));
 html = fill(html, "experience", profile.experience.map(jobHtml).join("\n"));
-html = fill(html, "projects", profile.projects.filter((item) => item.available && item.summary).map(projectHtml).join("\n"));
+const visibleProjects = (profile.projects || []).filter((item) => item.available && item.summary);
+const sideProjects = (profile.sideProjects || []).filter((item) => item.available && item.summary);
+html = html.replace(
+  /<section id="projects" class="section reveal"(?: hidden)? data-projects-section>/,
+  `<section id="projects" class="section reveal"${visibleProjects.length ? "" : " hidden"} data-projects-section>`
+);
+html = html.replace(
+  /<a href="#projects"(?: hidden)? data-nav-projects>Projects<\/a>/,
+  `<a href="#projects"${visibleProjects.length ? "" : " hidden"} data-nav-projects>Projects</a>`
+);
+html = fill(html, "projects", visibleProjects.map(projectHtml).join("\n"));
+html = html.replace(
+  /<section id="side-projects" class="section reveal"(?: hidden)? data-side-projects-section>/,
+  `<section id="side-projects" class="section reveal"${sideProjects.length ? "" : " hidden"} data-side-projects-section>`
+);
+html = html.replace(
+  /<a href="#side-projects"(?: hidden)? data-nav-side-projects>Side projects<\/a>/,
+  `<a href="#side-projects"${sideProjects.length ? "" : " hidden"} data-nav-side-projects>Side projects</a>`
+);
+html = fill(html, "side-projects", sideProjects.map(projectHtml).join("\n"));
 const agentSkills = (profile.agentSkills || []).filter((item) => item && item.name && item.summary && item.url);
 html = html.replace(
   /<section id="skills" class="section reveal"(?: hidden)? data-agent-skills-section>/,
@@ -195,13 +214,7 @@ function certLabel(item) {
 
 function tickerItems(posts, hidden) {
   if (!posts.length) return "";
-  const approx = posts.reduce((sum, post) => sum + (post.news || post.title).length * 8 + 36, 0);
-  const copies = Math.max(1, Math.ceil(2000 / Math.max(approx, 1)));
-  const parts = [];
-  for (let copy = 0; copy < copies; copy += 1) {
-    for (const post of posts) parts.push(newsItem(post, hidden || copy > 0));
-  }
-  return parts.join("\n");
+  return posts.map((post) => newsItem(post, hidden)).join("\n");
 }
 
 function newsItem(post, hidden) {
@@ -222,7 +235,6 @@ function venueMarkup(text) {
 function contactHtml(contact) {
   const rows = [
     ["email", "Email", contact.email, `mailto:${contact.email}`],
-    ["whatsapp", "WhatsApp", contact.whatsappLabel, contact.whatsapp],
     ["linkedin", "LinkedIn", contact.linkedinLabel, contact.linkedin],
     ["github", "GitHub", contact.githubLabel, contact.github],
     ["x", "X", contact.xLabel, contact.x],

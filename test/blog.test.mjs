@@ -118,10 +118,23 @@ assert.deepEqual(
 
 const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const newsHtml = home.slice(home.indexOf("<!-- build:news -->"), home.indexOf("<!-- /build:news-dup -->"));
+const primaryNews = home.slice(home.indexOf("<!-- build:news -->"), home.indexOf("<!-- /build:news -->"));
+const dupNews = home.slice(home.indexOf("<!-- build:news-dup -->"), home.indexOf("<!-- /build:news-dup -->"));
 assert.match(newsHtml, new RegExp(`<a href="${paperUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" target="_blank" rel="noopener noreferrer">${paperNews.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</a>`));
 assert.match(newsHtml, /<a href="blog\/post\.html\?slug=nsf-icorps-quantum-x">Completed NSF I-Corps Quantum\+X with Q BioSense<\/a>/);
 assert.match(newsHtml, /slug=qwc-2026/);
 assert.doesNotMatch(newsHtml, /stop-slop-humanizer|slug=welcome/);
+for (const headline of [paperNews, "Completed NSF I-Corps Quantum+X with Q BioSense", "Customer discovery at Quantum World Congress 2026"]) {
+  assert.equal(primaryNews.split(headline).length - 1, 1, headline);
+  assert.equal(dupNews.split(headline).length - 1, 1, headline);
+}
+assert.equal((primaryNews.match(/<li/g) || []).length, 3);
+assert.equal((dupNews.match(/<li/g) || []).length, 3);
+assert.match(home, /id="side-projects"/);
+assert.match(home, /Side projects/);
+assert.doesNotMatch(home, /id="books"|href="#books"|WhatsApp|wa\.me|234-282-9758/);
+assert.match(home, /Multi Agent System/);
+assert.match(home, /PennyLane/);
 
 const blogIndex = readFileSync(new URL("../blog/index.html", import.meta.url), "utf8");
 assert.match(blogIndex, /data-blog-filters/);

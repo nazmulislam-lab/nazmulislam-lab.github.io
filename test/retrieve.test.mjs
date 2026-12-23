@@ -13,9 +13,9 @@ const cases = [
   ["Who advised his master's at BRAC?", ["md golam rabiul alam", "highest distinction"]],
   ["What did he work on at Medtronic?", ["field technical service specialist", "hugo", "2021", "aug 2024"]],
   ["What projects has he built?", ["multi-agent-system", "orca-draw", "passport-photo-studio", "northstar-reader"]],
-  ["How can I contact him?", ["nazmul87@gmail.com", "github.com/nazmulislam-lab", "https://www.linkedin.com/in/nazmul87/", "https://wa.me/12342829758", "+1 234-282-9758", "https://calendly.com/nazmul87/30min"]],
+  ["How can I contact him?", ["nazmul87@gmail.com", "github.com/nazmulislam-lab", "https://www.linkedin.com/in/nazmul87/", "https://calendly.com/nazmul87/30min"]],
   ["Can I book a 30-min chat?", ["https://calendly.com/nazmul87/30min"]],
-  ["What is his WhatsApp?", ["https://wa.me/12342829758", "+1 234-282-9758"]],
+  ["What is his WhatsApp?", ["nazmul87@gmail.com"]],
   ["What's his X?", ["https://x.com/nzml087", "nzml087"]],
   ["What is his Twitter?", ["https://x.com/nzml087", "@nzml087"]],
   ["What did he do at Philips?", ["field service engineer", "ct and pet", "2013", "2021"]],
@@ -55,5 +55,11 @@ for (const [question, needles] of cases) {
 
 assert.equal(profile.chat.llm.enabled, false);
 assert.equal(profile.chat.llm.endpoint, "");
+assert.equal(profile.contact.whatsapp, undefined);
+assert.equal(profile.contact.whatsappLabel, undefined);
+for (const question of ["How can I contact him?", "What is his WhatsApp?", "What is his phone number?"]) {
+  const text = answerQuestion(profile, question).text;
+  assert.doesNotMatch(text, /wa\.me|234-282-9758|12342829758|WhatsApp/i, question);
+}
 assert.equal(failed, 0);
 console.log(`\n${cases.length} questions passed`);

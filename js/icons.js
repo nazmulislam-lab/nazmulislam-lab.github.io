@@ -34,7 +34,6 @@ export function renderFooterSocial(container, profile, options = {}) {
     { href: c.github, icon: "github", label: "GitHub" },
     { href: c.linkedin, icon: "linkedin", label: "LinkedIn" },
     { href: c.x, icon: "x", label: `X (${handle})` },
-    { href: c.whatsapp, icon: "whatsapp", label: "WhatsApp" },
     { href: c.scholar, icon: "scholar", label: "Google Scholar" },
     { href: c.email ? `mailto:${c.email}` : "", icon: "email", label: "Email" },
     { href: rssHref, icon: "rss", label: "RSS feed" }

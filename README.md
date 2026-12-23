@@ -22,8 +22,9 @@ Change a fact there, run `node scripts/build.mjs`, commit, and push to `main`. R
 | Jobs | `experience`. `dates` is the timeline label (for example `Aug 2024 – Present`). `duties` is the bullet list. Leave `dates` as `""` only when a range is unknown. |
 | Skills | `skills` (languages, tools, and systems in the About column) |
 | Agent skills | `agentSkills`. Each item is `{ "name", "summary", "url" }`. Optional `links` is `[{ "label", "href" }]` when a skill needs more than one button. The homepage section is `#skills`. |
-| Projects | `projects` (`image` is the card preview) |
-| Email, GitHub, LinkedIn, X, WhatsApp, Google Scholar | `contact`. LinkedIn is `https://www.linkedin.com/in/nazmul87/`. X is `contact.x` (`https://x.com/nzml087`) and `contact.xLabel` (`@nzml087`). WhatsApp is `contact.whatsapp` (`https://wa.me/12342829758`) and `contact.whatsappLabel` (`+1 234-282-9758`); a social button hides if its URL is empty. `scholar` is the Google Scholar profile URL. |
+| Projects | `projects` (`image` is the card preview). Research and open-source quantum work stays here. |
+| Side projects | `sideProjects`. Personal and hobby builds, same card fields as `projects`. The homepage section is `#side-projects`, placed after Projects. |
+| Email, GitHub, LinkedIn, X, Google Scholar | `contact`. LinkedIn is `https://www.linkedin.com/in/nazmul87/`. X is `contact.x` (`https://x.com/nzml087`) and `contact.xLabel` (`@nzml087`). A social button hides if its URL is empty. `scholar` is the Google Scholar profile URL. |
 | Hobbies, hometown, gallery | `beyond` (the section hides until something is filled) |
 | Suggested chat questions and the “I don’t know” line | `chat` |
 
@@ -98,7 +99,7 @@ The note, in first person. Use only facts already on the site or in the CV.
 
 ## Latest news
 
-The band under the hero scrolls the five newest posts whose `category` is `News`, newest first. Posts in the `Posts` category stay on the blog index and do not appear in the band. Each line links to that post, with a dot between items. Set `url` to an https address, such as a DOI, when the line should open that page instead of a note. A News entry with `url` and no Markdown file stays on this band only. The line is the post’s `news` text when that field is set, and the title otherwise. Fewer than five News posts shows whatever exists. The band is hidden when there are no News posts. After you add or remove a News post, run `node scripts/build.mjs` so `index.html` matches.
+The band under the hero scrolls the five newest posts whose `category` is `News`, newest first. Posts in the `Posts` category stay on the blog index and do not appear in the band. Each headline is listed once. A second copy is kept off-screen only so the line can loop without a jump; if the headlines fit in the bar, that copy is omitted and the line stays still. Each line links to that post, with a dot between items. Set `url` to an https address, such as a DOI, when the line should open that page instead of a note. A News entry with `url` and no Markdown file stays on this band only. The line is the post’s `news` text when that field is set, and the title otherwise. Fewer than five News posts shows whatever exists. The band is hidden when there are no News posts. After you add or remove a News post, run `node scripts/build.mjs` so `index.html` matches.
 
 Under that band, the homepage shows up to three cards: the newest News posts mixed with quick updates. Each card uses the post cover when there is one.
 

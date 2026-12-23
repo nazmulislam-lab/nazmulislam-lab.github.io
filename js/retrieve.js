@@ -162,7 +162,7 @@ export function buildDocs(profile) {
     });
   }
 
-  for (const project of profile.projects) {
+  for (const project of listedProjectEntries(profile)) {
     docs.push({
       id: `project:${project.id}`,
       title: project.name,
@@ -198,12 +198,26 @@ function projectLinkLines(project) {
   return lines;
 }
 
-function formatAllProjects(profile) {
-  const lines = ["Here are the public projects listed for Md Nazmul Islam.", ""];
-  for (const project of profile.projects.filter((item) => item.available)) {
+function listedProjectEntries(profile) {
+  return [...(profile.projects || []), ...(profile.sideProjects || [])];
+}
+
+function appendProjectLines(lines, projects) {
+  for (const project of projects.filter((item) => item.available)) {
     const summary = visitorText(project.summary);
     lines.push(`• ${project.name}${project.language ? ` (${project.language})` : ""}${summary ? ` — ${summary}` : ""}`);
     for (const line of projectLinkLines(project)) lines.push(`  ${line}`);
+  }
+}
+
+function formatAllProjects(profile) {
+  const lines = ["Here are the public projects listed for Md Nazmul Islam.", ""];
+  const research = (profile.projects || []).filter((item) => item.available);
+  const side = (profile.sideProjects || []).filter((item) => item.available);
+  appendProjectLines(lines, research);
+  if (side.length) {
+    if (research.length) lines.push("", "Side projects:", "");
+    appendProjectLines(lines, side);
   }
   return lines.join("\n");
 }
@@ -218,10 +232,6 @@ function formatContact(profile) {
   if (visitorText(c.x)) {
     const handle = visitorText(c.xLabel);
     lines.push(handle ? `X (Twitter): ${handle} (${c.x})` : `X (Twitter): ${c.x}`);
-  }
-  if (visitorText(c.whatsapp)) {
-    const number = visitorText(c.whatsappLabel);
-    lines.push(number ? `WhatsApp: ${number} (${c.whatsapp})` : `WhatsApp: ${c.whatsapp}`);
   }
   if (visitorText(c.scholar)) lines.push(`Google Scholar: ${c.scholar}`);
   if (visitorText(c.calendly)) lines.push(`Book a 30-min chat: ${c.calendly}`);
@@ -380,7 +390,7 @@ function isAgentSkillListQuestion(q) {
 
 function matchProject(profile, q) {
   let best = null;
-  for (const project of profile.projects) {
+  for (const project of listedProjectEntries(profile)) {
     const terms = [project.name, project.id, ...(project.match || [])];
     for (const term of terms) {
       if (!hasPhrase(q, term)) continue;
