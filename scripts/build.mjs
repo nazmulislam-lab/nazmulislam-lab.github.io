@@ -32,12 +32,12 @@ const sideProjects = (profile.sideProjects || []).filter((item) => item.availabl
 const agentSkills = (profile.agentSkills || []).filter((item) => item && item.name && item.summary && item.url);
 const showWork = visibleProjects.length || sideProjects.length || agentSkills.length;
 html = html.replace(
-  /<a href="work.html"(?: hidden)? data-nav-work>Work<\/a>/,
-  `<a href="work.html"${showWork ? "" : " hidden"} data-nav-work>Work</a>`
+  /<a href="work.html"(?: hidden)? data-nav-work>(?:Work|Projects)<\/a>/,
+  `<a href="work.html"${showWork ? "" : " hidden"} data-nav-work>Projects</a>`
 );
 workHtml = workHtml.replace(
-  /<a href="work.html"(?: hidden)? data-nav-work aria-current="page">Work<\/a>/,
-  `<a href="work.html"${showWork ? "" : " hidden"} data-nav-work aria-current="page">Work</a>`
+  /<a href="work.html"(?: hidden)? data-nav-work aria-current="page">(?:Work|Projects)<\/a>/,
+  `<a href="work.html"${showWork ? "" : " hidden"} data-nav-work aria-current="page">Projects</a>`
 );
 workHtml = workHtml.replace(
   /<section id="projects" class="section reveal"(?: hidden)? data-projects-section>/,
