@@ -1,6 +1,6 @@
 # Md Nazmul Islam
 
-Personal site for [nazmulislam-lab.github.io](https://nazmulislam-lab.github.io). It is a static site: HTML, CSS, and JavaScript. GitHub Pages serves it from the root of `main`. There is no bundler. After you edit `data/profile.json`, run `node scripts/build.mjs` so the prerendered HTML stays in sync for crawlers. The page still refreshes itself from the JSON when JavaScript runs.
+Personal site for [nazmulislam-lab.github.io](https://nazmulislam-lab.github.io). It is a static site: HTML, CSS, and JavaScript. GitHub Pages serves it from the root of `main`. There is no bundler. After you edit `data/profile.json`, run `node scripts/build.mjs` so the prerendered HTML on the home page and `work.html` stays in sync for crawlers. The page still refreshes itself from the JSON when JavaScript runs.
 
 Family, friends, and colleagues can read the page or use **Ask about Nazmul**. The chat answers from the profile file in the browser. It does not need an API key.
 
@@ -21,9 +21,9 @@ Change a fact there, run `node scripts/build.mjs`, commit, and push to `main`. R
 | Press | `press`. An item is `{ "outlet", "title", "headline", "author", "date", "url", "image", "imageAlt", "quote", "note" }`. `title` is the card’s own heading. `headline` is the outlet’s original headline, shown smaller and muted under `title`. The cards render in `#media`. `#press` still lands on the same section. Leave `press` as `[]` to hide the section. `image` is a file in the repo, not a hotlink. |
 | Jobs | `experience`. `dates` is the timeline label (for example `Aug 2024 – Present`). `duties` is the bullet list. Leave `dates` as `""` only when a range is unknown. |
 | Skills | `skills` (languages, tools, and systems in the About column) |
-| Agent skills | `agentSkills`. Each item is `{ "name", "summary", "url" }`. Optional `links` is `[{ "label", "href" }]` when a skill needs more than one button. The homepage section is `#skills`. |
-| Projects | `projects` (`image` is the card preview). Research and open-source quantum work stays here. |
-| Side projects | `sideProjects`. Personal and hobby builds, same card fields as `projects`. The homepage section is `#side-projects`, placed after Projects. |
+| Agent skills | `agentSkills`. Each item is `{ "name", "summary", "url" }`. Optional `links` is `[{ "label", "href" }]` when a skill needs more than one button. The Work page section is `work.html#skills`. |
+| Projects | `projects` (`image` is the card preview). Research and open-source quantum work stays here. The Work page section is `work.html#projects`. |
+| Explorations | `sideProjects`. Personal and hobby builds, same card fields as `projects`. The Work page section is `work.html#side-projects`, placed after Projects. The visible heading is Explorations. |
 | Email, GitHub, LinkedIn, X, Google Scholar | `contact`. LinkedIn is `https://www.linkedin.com/in/nazmul87/`. X is `contact.x` (`https://x.com/nzml087`) and `contact.xLabel` (`@nzml087`). A social button hides if its URL is empty. `scholar` is the Google Scholar profile URL. |
 | Hobbies, hometown, gallery | `beyond` (the section hides until something is filled) |
 | Suggested chat questions and the “I don’t know” line | `chat` |
