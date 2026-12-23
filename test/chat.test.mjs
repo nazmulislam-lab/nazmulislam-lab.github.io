@@ -86,4 +86,17 @@ const profileText = readFileSync(new URL("../profile.txt", import.meta.url));
 assert.ok(profileText.length >= 200 && profileText.length <= 3500, `profile.txt is ${profileText.length} bytes`);
 assert.doesNotMatch(profileText.toString("utf8"), /<[a-z!/][^>]*>/i);
 assert.doesNotMatch(profileText.toString("utf8"), /\+?\d[\d\s-]{8,}\d/);
+// The chat name comes from profile.json (chat.label), with the HTML as fallback.
+const { chatLabel, DEFAULT_LABEL } = await import("../js/chat.js");
+assert.equal(DEFAULT_LABEL, "Ask about Nazmul");
+assert.equal(chatLabel({ chat: { label: "  Ask me  " } }), "Ask me");
+assert.equal(chatLabel({ chat: {} }), DEFAULT_LABEL);
+assert.equal(chatLabel(null), DEFAULT_LABEL);
+const profileJson = JSON.parse(readFileSync(new URL("../data/profile.json", import.meta.url), "utf8"));
+assert.equal(chatLabel(profileJson), "Ask about Nazmul");
+for (const page of ["index.html", "work.html", "community.html", "blog/index.html", "blog/post.html"]) {
+  const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
+  assert.match(html, /<span class="ask-launch-label">Ask about Nazmul<\/span>/, page);
+}
+
 console.log("chat tests passed");

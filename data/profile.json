@@ -884,6 +884,7 @@
     "scholarLabel": "Google Scholar profile"
   },
   "chat": {
+    "label": "Ask about Nazmul",
     "greeting": "Hi! Ask anything about Nazmul’s research, past jobs or projects.",
     "suggestions": [
       "What does Nazmul research?",
