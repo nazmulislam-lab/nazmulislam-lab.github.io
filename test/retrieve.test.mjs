@@ -53,6 +53,11 @@ for (const [question, needles] of cases) {
   }
 }
 
+const projectList = answerQuestion(profile, "What projects has he built?").text;
+assert.match(projectList, /Explorations:/);
+assert.doesNotMatch(projectList, /Side projects/);
+assert.match(answerQuestion(profile, "What are his explorations?").text, /Explorations:|Multi Agent System/);
+
 assert.equal(profile.chat.llm.enabled, false);
 assert.equal(profile.chat.llm.endpoint, "");
 assert.equal(profile.contact.whatsapp, undefined);

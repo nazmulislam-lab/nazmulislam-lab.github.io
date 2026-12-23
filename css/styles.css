@@ -410,6 +410,8 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
 
 .section { padding: 3.5rem 0; }
 
+.section[id] { scroll-margin-top: 5.5rem; }
+
 .section + .section { border-top: 1px solid var(--line); }
 
 .section-head { margin-bottom: 1.75rem; max-width: 40rem; }
@@ -1415,7 +1417,8 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
 
 .post-meta { margin: 0.2rem 0 0.55rem; }
 
-.blog-main h1 {
+.blog-main h1,
+.work-head h1 {
   margin: 0.2rem 0 0;
   font-size: var(--text-h2);
   line-height: 1.1;

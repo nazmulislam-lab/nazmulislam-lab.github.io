@@ -6,14 +6,21 @@ import { iconSvg, paintIcons, renderFooterSocial } from "./icons.js";
 initChrome();
 
 const status = document.querySelector("[data-status]");
+const isWorkPage = document.body.dataset.page === "work";
 
-loadHomeNews();
-initFeedVideo();
+if (!isWorkPage) {
+  redirectWorkHashes();
+  loadHomeNews();
+  initFeedVideo();
+}
 
 loadProfile()
   .then((profile) => {
-    renderProfile(profile);
-    initChat(profile);
+    if (isWorkPage) renderWorkPage(profile);
+    else {
+      renderProfile(profile);
+      initChat(profile);
+    }
     if (status) status.hidden = true;
   })
   .catch(() => {
@@ -22,6 +29,13 @@ loadProfile()
       status.textContent = "This page could not load data/profile.json. From the site folder, run a local server such as: python3 -m http.server";
     }
   });
+
+function redirectWorkHashes() {
+  const hash = location.hash;
+  if (hash === "#projects" || hash === "#side-projects" || hash === "#skills") {
+    location.replace(`work.html${hash}`);
+  }
+}
 
 function loadHomeNews() {
   fetch("blog/posts.json", { cache: "no-cache" })
@@ -199,19 +213,30 @@ function renderProfile(profile) {
   }
 
   renderSkills(profile.skills);
-  renderAgentSkills(profile.agentSkills);
   renderInterests(profile.about && profile.about.interests);
   renderEducation(profile.education);
   renderPublications(profile);
   renderPress(profile);
   renderExperience(profile.experience);
   renderCertifications(profile.certifications);
-  renderProjectGroup("[data-projects-section]", "[data-projects]", "[data-nav-projects]", profile.projects);
-  renderProjectGroup("[data-side-projects-section]", "[data-side-projects]", "[data-nav-side-projects]", profile.sideProjects);
+  syncWorkNav(profile);
   renderBeyond(profile.beyond);
   renderCollaborate(profile);
   renderContact(profile);
   renderStructuredData(profile);
+  renderFooterSocial(document.querySelector("[data-footer-social]"), profile, { rssHref: "feed.xml" });
+  paintIcons(document);
+  initReveal();
+}
+
+function renderWorkPage(profile) {
+  const person = profile.person || {};
+  setText("[data-given]", person.givenName);
+  setText("[data-year]", String(new Date().getFullYear()));
+  renderProjectGroup("[data-projects-section]", "[data-projects]", "[data-nav-projects]", profile.projects);
+  renderProjectGroup("[data-side-projects-section]", "[data-side-projects]", "[data-nav-side-projects]", profile.sideProjects);
+  renderAgentSkills(profile.agentSkills);
+  syncWorkNav(profile);
   renderFooterSocial(document.querySelector("[data-footer-social]"), profile, { rssHref: "feed.xml" });
   paintIcons(document);
   initReveal();
@@ -638,6 +663,15 @@ function renderProjectGroup(sectionSelector, gridSelector, navSelector, projects
   if (!grid) return;
   grid.replaceChildren();
   for (const project of items) grid.append(projectCard(project));
+}
+
+function syncWorkNav(profile) {
+  const link = document.querySelector("[data-nav-work]");
+  if (!link) return;
+  const projects = (profile.projects || []).filter((item) => item.available && !isPlaceholder(item.summary));
+  const sideProjects = (profile.sideProjects || []).filter((item) => item.available && !isPlaceholder(item.summary));
+  const skills = (profile.agentSkills || []).filter((item) => item && !isPlaceholder(item.name) && !isPlaceholder(item.summary) && !isPlaceholder(item.url));
+  link.hidden = projects.length + sideProjects.length + skills.length === 0;
 }
 
 function projectCard(project) {

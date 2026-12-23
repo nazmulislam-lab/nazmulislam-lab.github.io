@@ -5,7 +5,9 @@ import { iconMarkup } from "../js/icon-paths.js";
 const profile = JSON.parse(readFileSync(new URL("../data/profile.json", import.meta.url), "utf8"));
 const postsFile = JSON.parse(readFileSync(new URL("../blog/posts.json", import.meta.url), "utf8"));
 const indexPath = new URL("../index.html", import.meta.url);
+const workPath = new URL("../work.html", import.meta.url);
 let html = readFileSync(indexPath, "utf8");
+let workHtml = readFileSync(workPath, "utf8");
 
 const person = profile.person;
 const description = person.description;
@@ -27,30 +29,31 @@ html = fill(html, "publications", publicationsHtml(profile));
 html = fill(html, "experience", profile.experience.map(jobHtml).join("\n"));
 const visibleProjects = (profile.projects || []).filter((item) => item.available && item.summary);
 const sideProjects = (profile.sideProjects || []).filter((item) => item.available && item.summary);
+const agentSkills = (profile.agentSkills || []).filter((item) => item && item.name && item.summary && item.url);
+const showWork = visibleProjects.length || sideProjects.length || agentSkills.length;
 html = html.replace(
+  /<a href="work.html"(?: hidden)? data-nav-work>Work<\/a>/,
+  `<a href="work.html"${showWork ? "" : " hidden"} data-nav-work>Work</a>`
+);
+workHtml = workHtml.replace(
+  /<a href="work.html"(?: hidden)? data-nav-work aria-current="page">Work<\/a>/,
+  `<a href="work.html"${showWork ? "" : " hidden"} data-nav-work aria-current="page">Work</a>`
+);
+workHtml = workHtml.replace(
   /<section id="projects" class="section reveal"(?: hidden)? data-projects-section>/,
   `<section id="projects" class="section reveal"${visibleProjects.length ? "" : " hidden"} data-projects-section>`
 );
-html = html.replace(
-  /<a href="#projects"(?: hidden)? data-nav-projects>Projects<\/a>/,
-  `<a href="#projects"${visibleProjects.length ? "" : " hidden"} data-nav-projects>Projects</a>`
-);
-html = fill(html, "projects", visibleProjects.map(projectHtml).join("\n"));
-html = html.replace(
+workHtml = fill(workHtml, "projects", visibleProjects.map(projectHtml).join("\n"));
+workHtml = workHtml.replace(
   /<section id="side-projects" class="section reveal"(?: hidden)? data-side-projects-section>/,
   `<section id="side-projects" class="section reveal"${sideProjects.length ? "" : " hidden"} data-side-projects-section>`
 );
-html = html.replace(
-  /<a href="#side-projects"(?: hidden)? data-nav-side-projects>Side projects<\/a>/,
-  `<a href="#side-projects"${sideProjects.length ? "" : " hidden"} data-nav-side-projects>Side projects</a>`
-);
-html = fill(html, "side-projects", sideProjects.map(projectHtml).join("\n"));
-const agentSkills = (profile.agentSkills || []).filter((item) => item && item.name && item.summary && item.url);
-html = html.replace(
+workHtml = fill(workHtml, "side-projects", sideProjects.map(projectHtml).join("\n"));
+workHtml = workHtml.replace(
   /<section id="skills" class="section reveal"(?: hidden)? data-agent-skills-section>/,
   `<section id="skills" class="section reveal"${agentSkills.length ? "" : " hidden"} data-agent-skills-section>`
 );
-html = fill(html, "agent-skills", agentSkills.map(agentSkillHtml).join("\n"));
+workHtml = fill(workHtml, "agent-skills", agentSkills.map(agentSkillHtml).join("\n"));
 html = fill(html, "education", profile.education.map(eduHtml).join("\n"));
 html = fill(html, "certs-pro", certItems(profile.certifications, "professional"));
 html = fill(html, "certs-online", certItems(profile.certifications, "online"));
@@ -89,7 +92,9 @@ html = html.replace(
 );
 
 writeFileSync(indexPath, html);
+writeFileSync(workPath, workHtml);
 console.log("wrote index.html");
+console.log("wrote work.html");
 
 function fill(source, name, inner) {
   const re = new RegExp(`<!-- build:${name} -->[\\s\\S]*?<!-- /build:${name} -->`);
