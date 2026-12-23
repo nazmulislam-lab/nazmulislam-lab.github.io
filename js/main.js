@@ -78,9 +78,12 @@ function initFeedVideo() {
   });
 }
 
+let tickerItems = [];
+
 function renderTicker(items) {
   const ticker = document.querySelector("[data-news]");
   if (!ticker) return;
+  tickerItems = items;
   const viewport = ticker.querySelector(".news-viewport");
   const lists = [...ticker.querySelectorAll(".news-list")];
   const primary = lists[0];
@@ -90,18 +93,13 @@ function renderTicker(items) {
   }
   ticker.hidden = false;
   primary.replaceChildren();
-  const appendSet = (hidden) => {
-    for (const item of items) primary.append(newsLink(item, hidden));
-  };
-  appendSet(false);
-  let guard = 0;
-  while (primary.scrollWidth < viewport.clientWidth && guard < 12) {
-    appendSet(true);
-    guard += 1;
-  }
+  for (const item of items) primary.append(newsLink(item, false));
+  const overflows = primary.scrollWidth > viewport.clientWidth + 1;
+  ticker.classList.toggle("is-static", !overflows);
   for (const list of lists.slice(1)) {
     list.replaceChildren();
     list.setAttribute("aria-hidden", "true");
+    if (!overflows) continue;
     for (const node of primary.children) {
       const clone = node.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
@@ -111,6 +109,10 @@ function renderTicker(items) {
     }
   }
 }
+
+window.addEventListener("resize", () => {
+  if (tickerItems.length) renderTicker(tickerItems);
+});
 
 function newsLink(item, hidden) {
   const li = document.createElement("li");
@@ -172,11 +174,6 @@ function renderProfile(profile) {
     if (isPlaceholder(profile.contact.x)) xLink.hidden = true;
     else xLink.href = profile.contact.x;
   }
-  const whatsappLink = document.querySelector("[data-whatsapp-link]");
-  if (whatsappLink) {
-    if (isPlaceholder(profile.contact.whatsapp)) whatsappLink.hidden = true;
-    else whatsappLink.href = profile.contact.whatsapp;
-  }
   const scholarLink = document.querySelector("[data-scholar-link]");
   if (scholarLink) {
     if (isPlaceholder(profile.contact.scholar)) scholarLink.hidden = true;
@@ -209,7 +206,8 @@ function renderProfile(profile) {
   renderPress(profile);
   renderExperience(profile.experience);
   renderCertifications(profile.certifications);
-  renderProjects(profile.projects);
+  renderProjectGroup("[data-projects-section]", "[data-projects]", "[data-nav-projects]", profile.projects);
+  renderProjectGroup("[data-side-projects-section]", "[data-side-projects]", "[data-nav-side-projects]", profile.sideProjects);
   renderBeyond(profile.beyond);
   renderCollaborate(profile);
   renderContact(profile);
@@ -630,13 +628,16 @@ function renderExperience(jobs) {
   }
 }
 
-function renderProjects(projects) {
-  const grid = document.querySelector("[data-projects]");
+function renderProjectGroup(sectionSelector, gridSelector, navSelector, projects) {
+  const items = (projects || []).filter((item) => item.available && !isPlaceholder(item.summary));
+  const section = document.querySelector(sectionSelector);
+  const nav = document.querySelector(navSelector);
+  const grid = document.querySelector(gridSelector);
+  if (section) section.hidden = items.length === 0;
+  if (nav) nav.hidden = items.length === 0;
   if (!grid) return;
   grid.replaceChildren();
-  for (const project of projects.filter((item) => item.available && !isPlaceholder(item.summary))) {
-    grid.append(projectCard(project));
-  }
+  for (const project of items) grid.append(projectCard(project));
 }
 
 function projectCard(project) {
@@ -762,7 +763,6 @@ function renderContact(profile) {
   root.replaceChildren();
 
   if (!isPlaceholder(c.email)) root.append(contactLink("Email", c.email, `mailto:${c.email}`, "email"));
-  if (!isPlaceholder(c.whatsapp)) root.append(contactLink("WhatsApp", c.whatsappLabel || c.whatsapp, c.whatsapp, "whatsapp"));
   if (!isPlaceholder(c.linkedin)) root.append(contactLink("LinkedIn", c.linkedinLabel || c.linkedin, c.linkedin, "linkedin"));
   if (!isPlaceholder(c.github)) root.append(contactLink("GitHub", c.githubLabel || c.github, c.github, "github"));
   if (!isPlaceholder(c.x)) root.append(contactLink("X", c.xLabel || c.x, c.x, "x"));

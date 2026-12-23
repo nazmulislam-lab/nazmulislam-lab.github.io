@@ -65,9 +65,9 @@
         <a href="#about">About</a>
         <a href="#publications">Publications</a>
         <a href="#media">Media</a>
-        <a href="#books">Books</a>
         <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
+        <a href="#projects" data-nav-projects>Projects</a>
+        <a href="#side-projects" data-nav-side-projects>Side projects</a>
         <a href="#skills" data-nav-skills>Skills</a>
         <a href="blog/index.html">Blog</a>
         <a href="#contact">Contact</a>
@@ -116,14 +116,8 @@
 <li><a href="https://doi.org/10.1016/j.sna.2026.118830" target="_blank" rel="noopener noreferrer">New paper in Sensors and Actuators A: Physical on an optically pumped magnetometer for biomedical signal detection</a></li>
 <li><a href="blog/post.html?slug=nsf-icorps-quantum-x">Completed NSF I-Corps Quantum+X with Q BioSense</a></li>
 <li><a href="blog/post.html?slug=qwc-2026">Customer discovery at Quantum World Congress 2026</a></li>
-<li aria-hidden="true"><a href="https://doi.org/10.1016/j.sna.2026.118830" target="_blank" rel="noopener noreferrer" tabindex="-1">New paper in Sensors and Actuators A: Physical on an optically pumped magnetometer for biomedical signal detection</a></li>
-<li aria-hidden="true"><a href="blog/post.html?slug=nsf-icorps-quantum-x" tabindex="-1">Completed NSF I-Corps Quantum+X with Q BioSense</a></li>
-<li aria-hidden="true"><a href="blog/post.html?slug=qwc-2026" tabindex="-1">Customer discovery at Quantum World Congress 2026</a></li>
 <!-- /build:news --></ul>
             <ul class="news-list" aria-hidden="true"><!-- build:news-dup -->
-<li aria-hidden="true"><a href="https://doi.org/10.1016/j.sna.2026.118830" target="_blank" rel="noopener noreferrer" tabindex="-1">New paper in Sensors and Actuators A: Physical on an optically pumped magnetometer for biomedical signal detection</a></li>
-<li aria-hidden="true"><a href="blog/post.html?slug=nsf-icorps-quantum-x" tabindex="-1">Completed NSF I-Corps Quantum+X with Q BioSense</a></li>
-<li aria-hidden="true"><a href="blog/post.html?slug=qwc-2026" tabindex="-1">Customer discovery at Quantum World Congress 2026</a></li>
 <li aria-hidden="true"><a href="https://doi.org/10.1016/j.sna.2026.118830" target="_blank" rel="noopener noreferrer" tabindex="-1">New paper in Sensors and Actuators A: Physical on an optically pumped magnetometer for biomedical signal detection</a></li>
 <li aria-hidden="true"><a href="blog/post.html?slug=nsf-icorps-quantum-x" tabindex="-1">Completed NSF I-Corps Quantum+X with Q BioSense</a></li>
 <li aria-hidden="true"><a href="blog/post.html?slug=qwc-2026" tabindex="-1">Customer discovery at Quantum World Congress 2026</a></li>
@@ -209,39 +203,6 @@
 <!-- /build:press --></div>
       </section>
 
-      <section id="books" class="section reveal">
-        <div class="section-head section-head-split">
-          <div>
-            <h2>Books</h2>
-            <p class="section-subhead">Monographs, guides, and technical manuscripts available to download and read.</p>
-          </div>
-        </div>
-
-        <div class="books-grid">
-          <div class="book-card">
-            <div class="book-cover">
-              <span class="book-badge">Upcoming</span>
-              <p class="book-cover-title">Medical Robotics &amp; Intelligent Systems</p>
-              <p class="book-cover-author">Md Nazmul Islam</p>
-            </div>
-            <div class="book-info">
-              <div class="book-meta">
-                <span class="chip">In Preparation</span>
-                <span class="dot"></span>
-                <span>Open Access</span>
-              </div>
-              <h3>Books &amp; Manuscripts in Preparation</h3>
-              <p class="book-desc">
-                Full-length manuscripts, field engineering handbooks, and clinical robotics resources will be hosted here for open-access download and reading.
-              </p>
-              <div class="book-actions">
-                <a class="button button-ghost" href="mailto:nazmul87@gmail.com?subject=Book%20Inquiry%20/%20Draft%20Request">Inquire / Request Draft</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section id="experience" class="section reveal">
         <div class="section-head">
           <h2>Experience</h2>
@@ -294,19 +255,27 @@
         </details>
       </section>
 
-      <section id="projects" class="section reveal">
+      <section id="projects" class="section reveal" data-projects-section>
         <div class="section-head">
           <h2>Projects</h2>
         </div>
         <div class="project-grid" data-projects><!-- build:projects -->
+<article class="project-card"><div class="project-body"><div class="project-top"><span class="pill">Open source</span></div><h3>PennyLane</h3><p>I added a PennyLane skill for differentiable quantum circuits (skills/pennylane/SKILL.md) to sickn33/agentic-awesome-skills. Merged Nov 16, 2026.</p><div class="project-links"><a class="button button-ghost" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener noreferrer">Repo</a><a class="button button-ghost" href="https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/pennylane" target="_blank" rel="noopener noreferrer">Skill</a><a class="button button-ghost" href="https://github.com/sickn33/agentic-awesome-skills/pull/2352" target="_blank" rel="noopener noreferrer">Pull request</a></div></div></article>
+<!-- /build:projects --></div>
+      </section>
+
+      <section id="side-projects" class="section reveal" data-side-projects-section>
+        <div class="section-head">
+          <h2>Side projects</h2>
+        </div>
+        <div class="project-grid" data-side-projects><!-- build:side-projects -->
 <article class="project-card"><div class="project-media"><img src="assets/projects/multi-agent-system.webp" srcset="assets/projects/multi-agent-system-800.webp 800w, assets/projects/multi-agent-system.webp 1200w" sizes="(max-width: 860px) 100vw, 520px" alt="Live dashboard of the multi-agent system" width="1200" height="751" loading="lazy" decoding="async"></div><div class="project-body"><div class="project-top"><span class="pill">Python</span></div><h3>Multi Agent System</h3><p>Multi-agent system (orchestrator, researcher, designer, coders, reviewer, summarizer, documenter) running on free local models with a live dashboard.</p><div class="project-links"><a class="button button-ghost" href="https://github.com/nazmulislam-lab/multi-agent-system" target="_blank" rel="noopener noreferrer">Code</a></div></div></article>
 <article class="project-card"><div class="project-media"><img src="assets/projects/orca-draw.webp" srcset="assets/projects/orca-draw-800.webp 800w, assets/projects/orca-draw.webp 1280w" sizes="(max-width: 860px) 100vw, 520px" alt="Orca Draw whiteboard in the browser" width="1280" height="800" loading="lazy" decoding="async"></div><div class="project-body"><div class="project-top"><span class="pill">JavaScript</span></div><h3>Orca Draw</h3><p>Hand-drawn style whiteboard — Excalidraw-compatible clone (Vite + rough.js) with a one-line install.</p><div class="project-links"><a class="button button-primary" href="https://nazmulislam-lab.github.io/orca-draw/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="button button-ghost" href="https://github.com/nazmulislam-lab/orca-draw" target="_blank" rel="noopener noreferrer">Code</a></div></div></article>
 <article class="project-card"><div class="project-media"><img src="assets/projects/passport-photo-studio.webp" srcset="assets/projects/passport-photo-studio-800.webp 800w, assets/projects/passport-photo-studio.webp 1280w" sizes="(max-width: 860px) 100vw, 520px" alt="Passport Photo Studio in the browser" width="1280" height="800" loading="lazy" decoding="async"></div><div class="project-body"><div class="project-top"><span class="pill">TypeScript</span></div><h3>Passport Photo Studio</h3><p>Make a compliant passport or visa photo sheet in the browser. The photo never leaves the device.</p><div class="project-links"><a class="button button-primary" href="https://nazmulislam-lab.github.io/passport-photo-studio/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="button button-ghost" href="https://github.com/nazmulislam-lab/passport-photo-studio" target="_blank" rel="noopener noreferrer">Code</a></div></div></article>
 <article class="project-card"><div class="project-media"><img src="assets/projects/northstar-reader.webp" srcset="assets/projects/northstar-reader-800.webp 800w, assets/projects/northstar-reader.webp 1200w" sizes="(max-width: 860px) 100vw, 520px" alt="Northstar reading a PDF" width="1200" height="814" loading="lazy" decoding="async"></div><div class="project-body"><div class="project-top"><span class="pill">TypeScript</span></div><h3>Northstar Reader</h3><p>Local-first Markdown and PDF reader for Windows (web and Tauri desktop). Import files into a private library, read and annotate PDFs, edit Markdown, and export a file when you need one.</p><div class="project-links"><a class="button button-ghost" href="https://github.com/nazmulislam-lab/northstar-reader" target="_blank" rel="noopener noreferrer">Code</a></div></div></article>
 <article class="project-card"><div class="project-media"><img src="assets/projects/chess-orca.webp" srcset="assets/projects/chess-orca-800.webp 800w, assets/projects/chess-orca.webp 1280w" sizes="(max-width: 860px) 100vw, 520px" alt="Exindel Chess board in the browser" width="1280" height="800" loading="lazy" decoding="async"></div><div class="project-body"><div class="project-top"><span class="pill">JavaScript</span></div><h3>Chess ORCA</h3><p>Exindel Chess: 2D and 3D boards, Stockfish bot personalities, a live tactical coach, a threat lens, and online multiplayer.</p><div class="project-links"><a class="button button-primary" href="https://nazmulislam-lab.github.io/Chess_ORCA/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="button button-ghost" href="https://github.com/nazmulislam-lab/Chess_ORCA" target="_blank" rel="noopener noreferrer">Code</a></div></div></article>
 <article class="project-card"><div class="project-media"><img src="assets/projects/nazmul-event-talks-app.svg" alt="Cover for Nazmul-event-talks-app, a Python and Flask project" width="1200" height="750" loading="lazy" decoding="async"></div><div class="project-body"><div class="project-top"><span class="pill">Python</span></div><h3>Nazmul Event Talks App</h3><p>Flask app that fetches Google Cloud BigQuery release notes, splits combined updates into cards, and helps compose posts for X (Twitter) with character-limit checks.</p><div class="project-links"><a class="button button-ghost" href="https://github.com/nazmulislam-lab/Nazmul-event-talks-app" target="_blank" rel="noopener noreferrer">Code</a></div></div></article>
-<article class="project-card"><div class="project-body"><div class="project-top"><span class="pill">Open source</span></div><h3>PennyLane</h3><p>I added a PennyLane skill for differentiable quantum circuits (skills/pennylane/SKILL.md) to sickn33/agentic-awesome-skills. Merged Nov 16, 2026.</p><div class="project-links"><a class="button button-ghost" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener noreferrer">Repo</a><a class="button button-ghost" href="https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/pennylane" target="_blank" rel="noopener noreferrer">Skill</a><a class="button button-ghost" href="https://github.com/sickn33/agentic-awesome-skills/pull/2352" target="_blank" rel="noopener noreferrer">Pull request</a></div></div></article>
-<!-- /build:projects --></div>
+<!-- /build:side-projects --></div>
       </section>
 
       <section id="skills" class="section reveal" data-agent-skills-section>
@@ -345,7 +314,6 @@
         </div>
         <ul class="contact-list" data-contact><!-- build:contact -->
 <li><a href="mailto:nazmul87@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><path fill="currentColor" d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z"/><path fill="currentColor" d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"/></svg><span class="contact-label">Email</span><span class="contact-value">nazmul87@gmail.com</span></a></li>
-<li><a href="https://wa.me/12342829758" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="contact-label">WhatsApp</span><span class="contact-value">+1 234-282-9758</span></a></li>
 <li><a href="https://www.linkedin.com/in/nazmul87/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="contact-label">LinkedIn</span><span class="contact-value">linkedin.com/in/nazmul87/</span></a></li>
 <li><a href="https://github.com/nazmulislam-lab" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="contact-label">GitHub</span><span class="contact-value">github.com/nazmulislam-lab</span></a></li>
 <li><a href="https://x.com/nzml087" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span class="contact-label">X</span><span class="contact-value">@nzml087</span></a></li>

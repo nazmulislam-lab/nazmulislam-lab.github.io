@@ -606,6 +606,130 @@
   ],
   "projects": [
     {
+      "id": "simple-typescript-app-01",
+      "name": "Simple-Typescript-App-01",
+      "language": "TypeScript",
+      "summary": "Online chess.",
+      "url": "",
+      "demo": "",
+      "available": false,
+      "match": [
+        "simple typescript",
+        "online chess",
+        "chess"
+      ]
+    },
+    {
+      "id": "bollywood-jigsaw-game",
+      "name": "bollywood-jigsaw-game",
+      "language": "",
+      "summary": "",
+      "url": "",
+      "demo": "",
+      "available": false,
+      "match": [
+        "bollywood",
+        "jigsaw"
+      ]
+    },
+    {
+      "id": "ai-influencer-agents",
+      "name": "ai-influencer-agents",
+      "language": "",
+      "summary": "",
+      "url": "",
+      "demo": "",
+      "available": false,
+      "match": [
+        "influencer agents",
+        "ai influencer"
+      ]
+    },
+    {
+      "id": "xerviolab-v1",
+      "name": "XervioLab_v1",
+      "language": "",
+      "summary": "",
+      "url": "",
+      "demo": "",
+      "available": false,
+      "match": [
+        "xervio",
+        "xerviolab"
+      ]
+    },
+    {
+      "id": "ant-game",
+      "name": "Ant-Game",
+      "language": "",
+      "summary": "",
+      "url": "",
+      "demo": "",
+      "available": false,
+      "match": [
+        "ant game",
+        "ant-game"
+      ]
+    },
+    {
+      "id": "x-business-ideas-scout",
+      "name": "x-business-ideas-scout",
+      "language": "",
+      "summary": "",
+      "url": "",
+      "demo": "",
+      "available": false,
+      "match": [
+        "business ideas",
+        "ideas scout"
+      ]
+    },
+    {
+      "id": "last-30-days-skill",
+      "name": "last-30-days-skill",
+      "language": "",
+      "summary": "",
+      "url": "",
+      "demo": "",
+      "available": false,
+      "match": [
+        "last 30 days",
+        "last-30-days",
+        "30 days skill"
+      ]
+    },
+    {
+      "id": "pennylane-skill",
+      "name": "PennyLane",
+      "language": "Open source",
+      "summary": "I added a PennyLane skill for differentiable quantum circuits (skills/pennylane/SKILL.md) to sickn33/agentic-awesome-skills. Merged Nov 16, 2026.",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "demo": "",
+      "available": true,
+      "links": [
+        {
+          "label": "Repo",
+          "href": "https://github.com/sickn33/agentic-awesome-skills"
+        },
+        {
+          "label": "Skill",
+          "href": "https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/pennylane"
+        },
+        {
+          "label": "Pull request",
+          "href": "https://github.com/sickn33/agentic-awesome-skills/pull/2352"
+        }
+      ],
+      "match": [
+        "pennylane",
+        "penny lane",
+        "agentic awesome skills",
+        "agentic-awesome-skills"
+      ]
+    }
+  ],
+  "sideProjects": [
+    {
       "id": "multi-agent-system",
       "name": "multi-agent-system",
       "language": "Python",
@@ -667,46 +791,6 @@
       "imageHeight": 800
     },
     {
-      "id": "simple-typescript-app-01",
-      "name": "Simple-Typescript-App-01",
-      "language": "TypeScript",
-      "summary": "Online chess.",
-      "url": "",
-      "demo": "",
-      "available": false,
-      "match": [
-        "simple typescript",
-        "online chess",
-        "chess"
-      ]
-    },
-    {
-      "id": "bollywood-jigsaw-game",
-      "name": "bollywood-jigsaw-game",
-      "language": "",
-      "summary": "",
-      "url": "",
-      "demo": "",
-      "available": false,
-      "match": [
-        "bollywood",
-        "jigsaw"
-      ]
-    },
-    {
-      "id": "ai-influencer-agents",
-      "name": "ai-influencer-agents",
-      "language": "",
-      "summary": "",
-      "url": "",
-      "demo": "",
-      "available": false,
-      "match": [
-        "influencer agents",
-        "ai influencer"
-      ]
-    },
-    {
       "id": "northstar-reader",
       "name": "northstar-reader",
       "language": "TypeScript",
@@ -724,32 +808,6 @@
       "imageSrcset": "assets/projects/northstar-reader-800.webp 800w, assets/projects/northstar-reader.webp 1200w",
       "imageWidth": 1200,
       "imageHeight": 814
-    },
-    {
-      "id": "xerviolab-v1",
-      "name": "XervioLab_v1",
-      "language": "",
-      "summary": "",
-      "url": "",
-      "demo": "",
-      "available": false,
-      "match": [
-        "xervio",
-        "xerviolab"
-      ]
-    },
-    {
-      "id": "ant-game",
-      "name": "Ant-Game",
-      "language": "",
-      "summary": "",
-      "url": "",
-      "demo": "",
-      "available": false,
-      "match": [
-        "ant game",
-        "ant-game"
-      ]
     },
     {
       "id": "chess-orca",
@@ -786,62 +844,6 @@
       ],
       "image": "assets/projects/nazmul-event-talks-app.svg",
       "imageAlt": "Cover for Nazmul-event-talks-app, a Python and Flask project"
-    },
-    {
-      "id": "x-business-ideas-scout",
-      "name": "x-business-ideas-scout",
-      "language": "",
-      "summary": "",
-      "url": "",
-      "demo": "",
-      "available": false,
-      "match": [
-        "business ideas",
-        "ideas scout"
-      ]
-    },
-    {
-      "id": "last-30-days-skill",
-      "name": "last-30-days-skill",
-      "language": "",
-      "summary": "",
-      "url": "",
-      "demo": "",
-      "available": false,
-      "match": [
-        "last 30 days",
-        "last-30-days",
-        "30 days skill"
-      ]
-    },
-    {
-      "id": "pennylane-skill",
-      "name": "PennyLane",
-      "language": "Open source",
-      "summary": "I added a PennyLane skill for differentiable quantum circuits (skills/pennylane/SKILL.md) to sickn33/agentic-awesome-skills. Merged Nov 16, 2026.",
-      "url": "https://github.com/sickn33/agentic-awesome-skills",
-      "demo": "",
-      "available": true,
-      "links": [
-        {
-          "label": "Repo",
-          "href": "https://github.com/sickn33/agentic-awesome-skills"
-        },
-        {
-          "label": "Skill",
-          "href": "https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/pennylane"
-        },
-        {
-          "label": "Pull request",
-          "href": "https://github.com/sickn33/agentic-awesome-skills/pull/2352"
-        }
-      ],
-      "match": [
-        "pennylane",
-        "penny lane",
-        "agentic awesome skills",
-        "agentic-awesome-skills"
-      ]
     }
   ],
   "contact": {
@@ -853,8 +855,6 @@
     "x": "https://x.com/nzml087",
     "xLabel": "@nzml087",
     "xHandle": "nzml087",
-    "whatsapp": "https://wa.me/12342829758",
-    "whatsappLabel": "+1 234-282-9758",
     "calendly": "https://calendly.com/nazmul87/30min",
     "calendlyLabel": "Book a 30-min chat",
     "collaboration": "He is happy to talk about research, industry projects, or mentoring in medical robotics and wearable devices. Email is the fastest way to reach him.",
@@ -867,7 +867,6 @@
       "contact",
       "linkedin",
       "github",
-      "whatsapp",
       "twitter",
       "x.com",
       "nzml087",
