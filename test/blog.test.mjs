@@ -300,3 +300,10 @@ assert.ok(!readFileSync(new URL("../community.html", import.meta.url), "utf8").i
   assert.match(workHtml, /prefers-reduced-motion: reduce\)" srcset="assets\/projects\/platelens-poster\.webp"/);
   assert.match(readFileSync(new URL("../profile.txt", import.meta.url), "utf8"), /PlateLens/);
 }
+
+{
+  const workHtml = readFileSync(new URL("../work.html", import.meta.url), "utf8");
+  assert.match(workHtml, /<h3>Stillness<\/h3>/);
+  assert.match(workHtml, /srcset="assets\/projects\/stillness-poster\.webp"/);
+  assert.match(readFileSync(new URL("../profile.txt", import.meta.url), "utf8"), /Stillness/);
+}
