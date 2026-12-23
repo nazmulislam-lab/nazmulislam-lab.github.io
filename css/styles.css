@@ -1646,12 +1646,14 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
 
 .app-grid {
   display: grid;
-  grid-template-columns: minmax(0, 820fr) minmax(0, 400fr);
+  /* Column widths follow each animation's shape (820x540 and 400x780),
+     so both animations, and both cards, come out the same height. */
+  grid-template-columns: minmax(0, 1519fr) minmax(0, 513fr);
   gap: 1rem;
-  align-items: start;
+  align-items: stretch;
 }
 
-.app-card { padding: 0; overflow: hidden; }
+.app-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 
 .app-media img {
   display: block;
