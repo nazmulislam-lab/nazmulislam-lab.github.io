@@ -75,4 +75,15 @@ for (const page of ["index.html", "work.html", "community.html", "blog/index.htm
   assert.equal((html.match(/data-ask>/g) || []).length, 1, `${page} has the chat box`);
   assert.match(html, /AI answers can be wrong\. They run on Exindel's server and aren't stored\./);
 }
+// The chat button shows as soon as the page loads.
+const css = readFileSync(new URL("../css/styles.css", import.meta.url), "utf8");
+const launchRule = css.match(/\.ask-launch \{[^}]*\}/)[0];
+assert.doesNotMatch(launchRule, /opacity:\s*0|pointer-events:\s*none/);
+assert.doesNotMatch(chatSource, /IntersectionObserver/);
+
+// profile.txt feeds the chat server: plain text, 200 to 3,500 bytes, no HTML.
+const profileText = readFileSync(new URL("../profile.txt", import.meta.url));
+assert.ok(profileText.length >= 200 && profileText.length <= 3500, `profile.txt is ${profileText.length} bytes`);
+assert.doesNotMatch(profileText.toString("utf8"), /<[a-z!/][^>]*>/i);
+assert.doesNotMatch(profileText.toString("utf8"), /\+?\d[\d\s-]{8,}\d/);
 console.log("chat tests passed");

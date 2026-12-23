@@ -673,16 +673,6 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
   border-radius: 999px;
   padding: 0.8rem 1rem 0.8rem 0.8rem;
   background: var(--ink);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.ask.is-ready .ask-launch {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
 }
 
 .ask-launch {
@@ -885,6 +875,7 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
   }
   .job-head { flex-direction: column; gap: 0.2rem; }
   .hero-actions-rule { display: none; }
+  .hero-actions, .hero-lab, .cv-request { padding-right: 4.5rem; }
   .hero-social { flex-basis: 100%; }
   .ask-form .button { width: 100%; }
   .ask-form { flex-direction: column; }

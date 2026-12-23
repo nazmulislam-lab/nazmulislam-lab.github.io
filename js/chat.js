@@ -203,15 +203,7 @@ export function initChat(profile) {
     ask(input.value);
   });
 
-  const hero = document.querySelector(".hero");
-  if (hero && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      root.classList.toggle("is-ready", !entry.isIntersecting);
-    }, { threshold: 0.2 });
-    observer.observe(hero);
-  } else {
-    root.classList.add("is-ready");
-  }
+  root.classList.add("is-ready");
 
   document.addEventListener("keydown", (event) => {
     if (panel.hidden) return;
