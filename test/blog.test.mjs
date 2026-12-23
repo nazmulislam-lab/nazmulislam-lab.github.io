@@ -157,7 +157,7 @@ assert.match(community, /id="lessons"/);
 assert.ok(community.indexOf('id="services"') < community.indexOf('id="lessons"'));
 assert.equal((community.match(/data-video-id=/g) || []).length, 7);
 assert.doesNotMatch(community, /mailto:/);
-assert.match(community, /exindel\.com\/community\//);
+assert.doesNotMatch(community, /part of <a[^>]*>Exindel/);
 assert.match(home, /class="hero-lab"[^]*exindel\.com/);
 assert.match(work, /id="exindel"/);
 assert.ok(work.indexOf('id="exindel"') < work.indexOf('id="projects"'));
