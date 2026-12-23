@@ -1594,3 +1594,7 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
 }
 
 .request-address { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
+
+.hero-lab { margin: 0.6rem 0 0; max-width: 40rem; color: var(--muted); }
+
+.hero-lab a { color: var(--ink); }
