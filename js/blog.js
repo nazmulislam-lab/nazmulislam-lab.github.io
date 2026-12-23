@@ -152,7 +152,7 @@ export function renderPostCards(root, posts, prefix = "", assetPrefix = "") {
   for (const post of posts) {
     const card = document.createElement("article");
     card.className = "post-card";
-    const chosen = chooseCover(post);
+    const chosen = listCover(post);
     if (chosen) {
       const cover = document.createElement("a");
       cover.className = "post-cover";
@@ -451,6 +451,12 @@ function metaCover(src, alt, item) {
   const position = coverPosition(item.coverPosition);
   if (position) cover.position = position;
   return cover;
+}
+
+// On the blog list, only News cards show a picture. Posts show text only;
+// their images stay inside the post itself.
+export function listCover(post) {
+  return canonicalCategory(post && post.category) === "News" ? chooseCover(post) : null;
 }
 
 export function chooseCover(post) {

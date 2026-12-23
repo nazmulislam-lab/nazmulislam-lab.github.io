@@ -9,3 +9,8 @@
 - Only facts already public on the site. No phone number or private details.
 - Facts only, no instructions to the AI. Say clearly which jobs are finished.
 - Never describe quantum sensing as Exindel's work. It is his PhD research at Kent State.
+
+## Blog list pictures
+
+- On the blog list, only News cards show a picture (a `cover` or `image` in posts.json, or the first picture in the post). Posts cards show text only.
+- A Post can still have pictures and diagrams inside the post itself. `listCover` in js/blog.js enforces this.
