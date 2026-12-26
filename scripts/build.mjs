@@ -26,6 +26,7 @@ html = fill(html, "about", profile.about.paragraphs.map((p) => `<p>${escapeHtml(
 html = fill(html, "interests", (profile.about.interests || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("\n"));
 html = fill(html, "skills", profile.skills.map((group) => `<div><dt>${escapeHtml(group.group)}</dt><dd>${escapeHtml(group.items.join(", "))}</dd></div>`).join("\n"));
 html = fill(html, "publications", publicationsHtml(profile));
+html = fill(html, "target", escapeHtml(person.availability));
 html = fill(html, "experience", profile.experience.map(jobHtml).join("\n"));
 const visibleProjects = (profile.projects || []).filter((item) => item.available && item.summary);
 const sideProjects = (profile.sideProjects || []).filter((item) => item.available && item.summary);

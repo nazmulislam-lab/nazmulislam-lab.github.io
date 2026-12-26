@@ -13,6 +13,7 @@ Change a fact there, run `node scripts/build.mjs`, commit, and push to `main`. R
 | What you want to change | Where |
 | --- | --- |
 | Name, title, location, short bio, hero line, keywords | `person` (`valueStatement`, `keywords`) |
+| Target roles and availability line under the hero | `person.availability` |
 | Longer about text | `about.paragraphs` |
 | Research interests | `research` |
 | Education | `education` (`school`, `degree`, `dates`, `gpa`, `standing`, `thesis`, `advisor`). Leave a field `""` to hide it. |

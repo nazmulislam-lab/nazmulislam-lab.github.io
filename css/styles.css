@@ -908,7 +908,7 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
   .ask-mark .icon { width: 1.25rem; height: 1.25rem; }
   .job-head { flex-direction: column; gap: 0.2rem; }
   .hero-actions-rule { display: none; }
-  .hero-actions, .hero-lab, .cv-request { padding-right: 4.5rem; }
+  .hero-actions, .hero-target, .hero-lab, .cv-request { padding-right: 4.5rem; }
   .hero-social { flex-basis: 100%; }
   .ask-form .button { width: 100%; }
   .ask-form { flex-direction: column; }
@@ -1627,6 +1627,7 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
 
 .request-address { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
 
+.hero-target { margin: 0.6rem 0 0; max-width: 40rem; font-weight: 600; }
 .hero-lab { margin: 0.6rem 0 0; max-width: 40rem; color: var(--muted); }
 
 .hero-lab a { color: var(--ink); }
