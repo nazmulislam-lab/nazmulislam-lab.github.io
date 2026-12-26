@@ -2,7 +2,7 @@
 
 > PhD candidate in Mechatronics, Robotics and Automation Engineering at Kent State University in Kent, Ohio. He researches quantum sensors and medical robotics with Dr. Tao Shen, and spent 12 years servicing CT, PET, and Hugo surgical robots across South Asia.
 
-Md Nazmul Islam is a PhD candidate and graduate assistant at Kent State University. He teaches the Mechatronics, Signal and Electronics, and Circuits labs. His research covers quantum sensors, medical robotics, and assistive and wearable devices for rehabilitation.
+Md Nazmul Islam is a PhD candidate and graduate assistant at Kent State University. He teaches the Mechatronics Lab and the Signals and Circuits Lab. His research covers quantum sensors, medical robotics, and assistive and wearable devices for rehabilitation.
 
 Before the PhD, he serviced MRI and X-ray systems at Siemens Bangladesh and taught part-time at Daffodil International University. He then spent eight years at Philips installing and servicing CT and PET-CT scanners, and three years at Medtronic supporting the Hugo robotic surgery system in hospitals across Bangladesh and India. He also helped expand that service business into Nepal and Sri Lanka. During his MSc at BRAC University he published on explainable AI for medical imaging.
 

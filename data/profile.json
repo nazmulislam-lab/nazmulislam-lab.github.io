@@ -23,7 +23,7 @@
   },
   "about": {
     "paragraphs": [
-      "I’m a PhD candidate in Mechatronics, Robotics and Automation Engineering at Kent State University, working with Dr. Tao Shen. My research is on quantum sensors and medical robotics, including assistive and wearable devices for rehabilitation. I also teach the Mechatronics, Signal and Electronics, and Circuits labs.",
+      "I’m a PhD candidate in Mechatronics, Robotics and Automation Engineering at Kent State University, working with Dr. Tao Shen. My research is on quantum sensors and medical robotics, including assistive and wearable devices for rehabilitation. I also teach the Mechatronics Lab and the Signals and Circuits Lab.",
       "Before the PhD, I worked in the field. I started with MRI and X-ray systems at Siemens Bangladesh and taught part-time at Daffodil International University. I then spent eight years at Philips installing and servicing CT and PET-CT scanners, and three years at Medtronic supporting the Hugo robotic surgery system in hospitals across Bangladesh and India. Along the way I helped expand the service business into Nepal and Sri Lanka.",
       "During my MSc at BRAC University I published on explainable AI for medical imaging: deep learning models that show their reasoning when they detect kidney and lung disease in CT scans. That mix of hands-on hospital work and research shapes everything I build now."
     ],
@@ -39,10 +39,10 @@
       "nepal",
       "sri lanka",
       "south asia",
-      "circuits labs"
+      "circuits lab"
     ],
     "assistant": [
-      "He is a PhD candidate in Mechatronics, Robotics and Automation Engineering at Kent State University, working with Dr. Tao Shen. His research is on quantum sensors and medical robotics, including assistive and wearable devices for rehabilitation. He also teaches the Mechatronics, Signal and Electronics, and Circuits labs. He publishes his work on quantum sensors and medical robotics.",
+      "He is a PhD candidate in Mechatronics, Robotics and Automation Engineering at Kent State University, working with Dr. Tao Shen. His research is on quantum sensors and medical robotics, including assistive and wearable devices for rehabilitation. He also teaches the Mechatronics Lab and the Signals and Circuits Lab. He publishes his work on quantum sensors and medical robotics.",
       "Before the PhD, he worked in the field. He started with MRI and X-ray systems at Siemens Bangladesh and taught part-time at Daffodil International University. He then spent eight years at Philips installing and servicing CT and PET-CT scanners, and three years at Medtronic supporting the Hugo robotic surgery system in hospitals across Bangladesh and India. Along the way he helped expand the service business into Nepal and Sri Lanka.",
       "During his MSc at BRAC University he published on explainable AI for medical imaging: deep learning models that show their reasoning when they detect kidney and lung disease in CT scans. That mix of hands-on hospital work and research shapes everything he builds now."
     ],
@@ -362,15 +362,15 @@
       "mark": "KS",
       "duties": [
         "Research quantum sensors and medical robotics",
-        "Teach the Mechatronics, Signal and Electronics, and Circuits labs"
+        "Teach the Mechatronics Lab and the Signals and Circuits Lab"
       ],
-      "summary": "Since Aug 2024 he has been a Graduate Assistant and PhD candidate at Kent State University in Kent, Ohio. He researches quantum sensors and medical robotics. He teaches the Mechatronics, Signal and Electronics, and Circuits labs. His PhD advisor is Dr. Tao Shen, and his CGPA is 4.00/4.00.",
+      "summary": "Since Aug 2024 he has been a Graduate Assistant and PhD candidate at Kent State University in Kent, Ohio. He researches quantum sensors and medical robotics. He teaches the Mechatronics Lab and the Signals and Circuits Lab. His PhD advisor is Dr. Tao Shen, and his CGPA is 4.00/4.00.",
       "match": [
         "kent state",
         "graduate assistant",
         "phd candidate",
-        "signal and electronics",
-        "circuits labs",
+        "signals and circuits",
+        "circuits lab",
         "mechatronics",
         "what does he teach",
         "what does he do at kent state",
