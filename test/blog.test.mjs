@@ -133,7 +133,7 @@ assert.equal((dupNews.match(/<li/g) || []).length, 3);
 assert.doesNotMatch(home, /id="projects"|id="side-projects"|id="skills"/);
 assert.doesNotMatch(home, /href="#projects"|href="#side-projects"|href="#skills"/);
 assert.match(home, /<a href="work.html"[^>]* data-nav-work>Projects<\/a>/);
-assert.doesNotMatch(home, /id="books"|href="#books"|WhatsApp|wa\.me|234-282-9758/);
+assert.doesNotMatch(home, /id="books"|href="#books"|WhatsApp|wa\.me|\b\d{3}-\d{3}-\d{4}\b/);
 
 const work = readFileSync(new URL("../work.html", import.meta.url), "utf8");
 assert.match(work, /<title>Projects · Md Nazmul Islam<\/title>/);

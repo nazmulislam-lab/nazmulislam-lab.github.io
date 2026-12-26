@@ -69,7 +69,7 @@ assert.equal(profile.contact.whatsapp, undefined);
 assert.equal(profile.contact.whatsappLabel, undefined);
 for (const question of ["How can I contact him?", "What is his WhatsApp?", "What is his phone number?"]) {
   const text = answerQuestion(profile, question).text;
-  assert.doesNotMatch(text, /wa\.me|234-282-9758|12342829758|WhatsApp/i, question);
+  assert.doesNotMatch(text, /wa\.me|\b1?\d{3}[-. ]?\d{3}[-. ]?\d{4}\b|WhatsApp/i, question);
 }
 assert.equal(failed, 0);
 console.log(`\n${cases.length} questions passed`);
