@@ -26,6 +26,9 @@ html = fill(html, "about", profile.about.paragraphs.map((p) => `<p>${escapeHtml(
 html = fill(html, "interests", (profile.about.interests || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("\n"));
 html = fill(html, "skills", profile.skills.map((group) => `<div><dt>${escapeHtml(group.group)}</dt><dd>${escapeHtml(group.items.join(", "))}</dd></div>`).join("\n"));
 html = fill(html, "publications", publicationsHtml(profile));
+html = fill(html, "target", escapeHtml(person.availability));
+html = fill(html, "field-intro", `<p>${escapeHtml(profile.fieldService.intro)}</p>`);
+html = fill(html, "field-service", profile.fieldService.items.map((item) => `<div><dt>${escapeHtml(item.label)}</dt><dd>${escapeHtml(item.text)}</dd></div>`).join("\n"));
 html = fill(html, "experience", profile.experience.map(jobHtml).join("\n"));
 const visibleProjects = (profile.projects || []).filter((item) => item.available && item.summary);
 const sideProjects = (profile.sideProjects || []).filter((item) => item.available && item.summary);
@@ -43,6 +46,7 @@ workHtml = workHtml.replace(
   /<section id="projects" class="section reveal"(?: hidden)? data-projects-section>/,
   `<section id="projects" class="section reveal"${visibleProjects.length ? "" : " hidden"} data-projects-section>`
 );
+workHtml = fill(workHtml, "research", (profile.researchProjects || []).map(researchHtml).join("\n"));
 workHtml = fill(workHtml, "projects", visibleProjects.map(projectHtml).join("\n"));
 workHtml = workHtml.replace(
   /<section id="side-projects" class="section reveal"(?: hidden)? data-side-projects-section>/,
@@ -146,6 +150,12 @@ function agentSkillLinks(skill) {
   const custom = (skill.links || []).filter((link) => link && link.href && link.label);
   const items = custom.length ? custom : [{ label: "Open skill", href: skill.url }];
   return items.map((link) => `<a class="button button-ghost" href="${escapeAttr(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join("");
+}
+
+function researchHtml(item) {
+  const links = item.links || [{ label: "Read paper", href: item.url }];
+  const buttons = links.map((link) => `<a class="button button-ghost" href="${escapeAttr(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join("");
+  return `<article class="project-card"><div class="project-body"><div class="project-top"><span class="pill">${escapeHtml(item.tag)}</span></div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.summary)}</p><div class="project-links">${buttons}</div></div></article>`;
 }
 
 function projectHtml(project) {
