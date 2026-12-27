@@ -731,6 +731,28 @@
   ],
   "sideProjects": [
     {
+      "id": "phone-studio",
+      "name": "phone-studio",
+      "language": "Python",
+      "summary": "Linux app that turns an Android phone into a studio camera: record video, your voice, or your screen with your face on it, saved straight to the computer over USB or Wi-Fi.",
+      "url": "https://github.com/nazmulislam-lab/phone-studio",
+      "demo": "",
+      "available": true,
+      "match": [
+        "phone studio",
+        "phone-studio",
+        "phone camera",
+        "studio camera",
+        "screen recording",
+        "webcam"
+      ],
+      "image": "assets/projects/phone-studio.webp",
+      "imageAlt": "Phone Studio recording from a phone camera, with Video, Photo, Screen and Voice modes and a red record button",
+      "imageSrcset": "assets/projects/phone-studio-800.webp 800w, assets/projects/phone-studio.webp 1120w",
+      "imageWidth": 1120,
+      "imageHeight": 700
+    },
+    {
       "id": "multi-agent-system",
       "name": "multi-agent-system",
       "language": "Python",
