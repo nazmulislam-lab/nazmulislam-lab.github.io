@@ -316,3 +316,11 @@ assert.ok(!readFileSync(new URL("../community.html", import.meta.url), "utf8").i
 
 assert.equal(listCover({ title: "A post", category: "Posts", markdown: "![diagram](../assets/blog/x.svg)" }), null);
 assert.ok(listCover({ title: "A news item", category: "News", image: "assets/blog/qwc-2026.webp" }));
+
+{
+  const work = readFileSync(new URL("../work.html", import.meta.url), "utf8");
+  assert.match(work, /<h2>Featured: Phone Studio<\/h2>/);
+  assert.match(work, /srcset="assets\/projects\/phone-studio-demo-poster\.webp"/);
+  assert.match(work, /<h3>Phone Studio<\/h3>/);
+  assert.match(readFileSync(new URL("../profile.txt", import.meta.url), "utf8"), /Phone Studio/);
+}

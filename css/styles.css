@@ -1664,6 +1664,15 @@ h3 { margin: 0; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0
 
 .exindel-demo { margin: 0 0 1rem; padding: 0; overflow: hidden; }
 
+.feature-demo { margin: 0; padding: 0; overflow: hidden; }
+.feature-demo-media img {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  margin-inline: auto;
+}
+
 /* Featured: Exindel holds two tool cards, so keep two equal columns
    and line up the buttons at the bottom of each card. */
 .project-grid.featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
