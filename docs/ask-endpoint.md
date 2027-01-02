@@ -38,4 +38,4 @@ Follow-ups send the last 6 messages, oldest first, with `role` set to `user` for
 
 ## Limits on the server
 
-6 questions a minute and 100 a day per visitor, 1,000 a day in total. The endpoint only answers requests from `https://nazmulislam-lab.github.io`. Don't run automated tests against it.
+6 questions a minute and 100 a day per visitor, 1,000 a day in total. The endpoint only answers requests from `https://nazmulislam.dev` and its backup, `https://nazmulislam-lab.github.io`. Don't run automated tests against it.

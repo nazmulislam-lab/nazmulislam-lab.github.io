@@ -31,7 +31,7 @@ Normally, using an AI API needs a secret key, a bit like a password that proves 
 That address isn't a secret: anyone who looks at my site's code can find it. Could they use it too? Yes, in a limited way, and that's fine. Here is what protects it:
 
 - **The key stays hidden.** Whoever calls the address only gets answers from the chat, never the key behind it. The key never leaves Exindel's server.
-- **Other websites can't easily borrow it.** Web browsers only let my website, nazmulislam-lab.github.io, call that address. Another site can't simply put my chat on its own pages. Someone who writes their own program could still send it questions directly, so this alone isn't enough.
+- **Other websites can't easily borrow it.** Web browsers only let my website, nazmulislam.dev, and its backup copy call that address. Another site can't simply put my chat on its own pages. Someone who writes their own program could still send it questions directly, so this alone isn't enough.
 - **It has limits.** Each visitor can ask 6 questions a minute and 100 a day, and the whole chat answers at most 1,000 questions a day. So even if someone uses the address directly, they can't overload it. At worst, the chat stops answering until the next day once the daily total is used up.
 
 **Why it respects privacy.** The conversation only lives in the visitor's open browser page. When they close the page, it's gone. Exindel doesn't store the questions or answers.
