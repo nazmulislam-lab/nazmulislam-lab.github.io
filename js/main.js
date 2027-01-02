@@ -897,8 +897,8 @@ function renderStructuredData(profile) {
     knowsAbout: (profile.research || []).map((item) => item.title).filter((title) => !isPlaceholder(title)),
     address: { "@type": "Place", name: person.location },
     email: profile.contact.email ? `mailto:${profile.contact.email}` : undefined,
-    url: "https://nazmulislam-lab.github.io/",
-    image: person.portrait ? `https://nazmulislam-lab.github.io/${person.portrait}` : undefined,
+    url: "https://nazmulislam.dev/",
+    image: person.portrait ? `https://nazmulislam.dev/${person.portrait}` : undefined,
     sameAs
   });
 }

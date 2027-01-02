@@ -23,4 +23,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://nazmulislam-lab.github.io/sitemap.xml
+Sitemap: https://nazmulislam.dev/sitemap.xml

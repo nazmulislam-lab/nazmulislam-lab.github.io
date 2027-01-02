@@ -10,27 +10,27 @@ This site lists that background, his publications, experience, education and tra
 
 ## Sections
 
-- [Home](https://nazmulislam-lab.github.io/): Portfolio home
-- [About](https://nazmulislam-lab.github.io/#about): Background, research interests, and skills
-- [Publications](https://nazmulislam-lab.github.io/#publications): Journal and conference papers on medical imaging, explainable AI, and wearable devices
-- [Experience](https://nazmulislam-lab.github.io/#experience): Kent State, Medtronic, Philips Healthcare, Siemens Bangladesh, and Daffodil International University
-- [Education and training](https://nazmulislam-lab.github.io/#education): PhD at Kent State, MSc at BRAC University, BSc at CUET, and professional certifications
-- [Projects](https://nazmulislam-lab.github.io/work.html): Exindel AI Chat and LLM API, open source, mobile apps, web and desktop apps, and agent skills
+- [Home](https://nazmulislam.dev/): Portfolio home
+- [About](https://nazmulislam.dev/#about): Background, research interests, and skills
+- [Publications](https://nazmulislam.dev/#publications): Journal and conference papers on medical imaging, explainable AI, and wearable devices
+- [Experience](https://nazmulislam.dev/#experience): Kent State, Medtronic, Philips Healthcare, Siemens Bangladesh, and Daffodil International University
+- [Education and training](https://nazmulislam.dev/#education): PhD at Kent State, MSc at BRAC University, BSc at CUET, and professional certifications
+- [Projects](https://nazmulislam.dev/work.html): Exindel AI Chat and LLM API, open source, mobile apps, web and desktop apps, and agent skills
 - [Exindel](https://exindel.com/): His free lab for AI and Physical AI, with free AI tools, writing and community lessons
-- [Open source](https://nazmulislam-lab.github.io/work.html#projects): Open-source PennyLane skill in sickn33/agentic-awesome-skills
-- [Web and desktop apps](https://nazmulislam-lab.github.io/work.html#side-projects): Public software projects, including phone-studio, multi-agent-system, orca-draw, passport-photo-studio, northstar-reader, Chess_ORCA, and Nazmul-event-talks-app
-- [Mobile apps](https://nazmulislam-lab.github.io/work.html#mobile-apps): PlateLens, an Android calorie and nutrition tracker, and Stillness, an Android screen-time and well-being app, both built with Kotlin and Jetpack Compose
-- [Agent skills](https://nazmulislam-lab.github.io/work.html#skills): Agent skills he has written or contributed to: human-touch, karpathy-guardrails, slide-lessons, video-lessons, and pennylane
-- [Community Impact](https://nazmulislam-lab.github.io/community.html): Free AI and Python lessons, talks for schools and groups, and student guidance on request, and his free community teaching, including a Python course he taught in Bangla on YouTube
-- [Blog](https://nazmulislam-lab.github.io/blog/): Short notes on robotics and medical devices, from the lab and the field
-- [Contact](https://nazmulislam-lab.github.io/#contact): Email is the fastest way to reach him. A CV is available on request ([email](mailto:nazmul87@gmail.com?subject=CV%20request))
+- [Open source](https://nazmulislam.dev/work.html#projects): Open-source PennyLane skill in sickn33/agentic-awesome-skills
+- [Web and desktop apps](https://nazmulislam.dev/work.html#side-projects): Public software projects, including phone-studio, multi-agent-system, orca-draw, passport-photo-studio, northstar-reader, Chess_ORCA, and Nazmul-event-talks-app
+- [Mobile apps](https://nazmulislam.dev/work.html#mobile-apps): PlateLens, an Android calorie and nutrition tracker, and Stillness, an Android screen-time and well-being app, both built with Kotlin and Jetpack Compose
+- [Agent skills](https://nazmulislam.dev/work.html#skills): Agent skills he has written or contributed to: human-touch, karpathy-guardrails, slide-lessons, video-lessons, and pennylane
+- [Community Impact](https://nazmulislam.dev/community.html): Free AI and Python lessons, talks for schools and groups, and student guidance on request, and his free community teaching, including a Python course he taught in Bangla on YouTube
+- [Blog](https://nazmulislam.dev/blog/): Short notes on robotics and medical devices, from the lab and the field
+- [Contact](https://nazmulislam.dev/#contact): Email is the fastest way to reach him. A CV is available on request ([email](mailto:nazmul87@gmail.com?subject=CV%20request))
 
 ## Notes
 
-- [We finished NSF I-Corps Quantum+X](https://nazmulislam-lab.github.io/blog/post.html?slug=nsf-icorps-quantum-x): Q BioSense completed the NSF I-Corps Quantum+X program on October 16, 2026
-- [Two Claude skills that fix how AI writes my emails](https://nazmulislam-lab.github.io/blog/post.html?slug=stop-slop-humanizer): stop-slop and Humanizer for drafting email in Claude Code
-- [Customer discovery at Quantum World Congress 2026](https://nazmulislam-lab.github.io/blog/post.html?slug=qwc-2026): NSF I-Corps customer discovery at Quantum World Congress, Sept 23 to 25, 2026, in College Park, Maryland
-- [Welcome to my site](https://nazmulislam-lab.github.io/blog/post.html?slug=welcome): Note on the site and 12 years of servicing hospital equipment
+- [We finished NSF I-Corps Quantum+X](https://nazmulislam.dev/blog/post.html?slug=nsf-icorps-quantum-x): Q BioSense completed the NSF I-Corps Quantum+X program on October 16, 2026
+- [Two Claude skills that fix how AI writes my emails](https://nazmulislam.dev/blog/post.html?slug=stop-slop-humanizer): stop-slop and Humanizer for drafting email in Claude Code
+- [Customer discovery at Quantum World Congress 2026](https://nazmulislam.dev/blog/post.html?slug=qwc-2026): NSF I-Corps customer discovery at Quantum World Congress, Sept 23 to 25, 2026, in College Park, Maryland
+- [Welcome to my site](https://nazmulislam.dev/blog/post.html?slug=welcome): Note on the site and 12 years of servicing hospital equipment
 
 ## Profiles
 
@@ -42,8 +42,8 @@ This site lists that background, his publications, experience, education and tra
 
 ## Optional
 
-- [RSS feed](https://nazmulislam-lab.github.io/feed.xml): Blog feed
-- [We finished NSF I-Corps Quantum+X (Markdown)](https://nazmulislam-lab.github.io/blog/posts/nsf-icorps-quantum-x.md): Plain-text source of the note
-- [Two Claude skills that fix how AI writes my emails (Markdown)](https://nazmulislam-lab.github.io/blog/posts/stop-slop-humanizer.md): Plain-text source of the note
-- [Customer discovery at Quantum World Congress 2026 (Markdown)](https://nazmulislam-lab.github.io/blog/posts/qwc-2026.md): Plain-text source of the note
-- [Welcome to my site (Markdown)](https://nazmulislam-lab.github.io/blog/posts/welcome.md): Plain-text source of the note
+- [RSS feed](https://nazmulislam.dev/feed.xml): Blog feed
+- [We finished NSF I-Corps Quantum+X (Markdown)](https://nazmulislam.dev/blog/posts/nsf-icorps-quantum-x.md): Plain-text source of the note
+- [Two Claude skills that fix how AI writes my emails (Markdown)](https://nazmulislam.dev/blog/posts/stop-slop-humanizer.md): Plain-text source of the note
+- [Customer discovery at Quantum World Congress 2026 (Markdown)](https://nazmulislam.dev/blog/posts/qwc-2026.md): Plain-text source of the note
+- [Welcome to my site (Markdown)](https://nazmulislam.dev/blog/posts/welcome.md): Plain-text source of the note

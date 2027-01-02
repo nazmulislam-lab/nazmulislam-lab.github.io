@@ -2,32 +2,32 @@
 <rss version="2.0">
   <channel>
     <title>Md Nazmul Islam</title>
-    <link>https://nazmulislam-lab.github.io/blog/</link>
+    <link>https://nazmulislam.dev/blog/</link>
     <description>Short notes on robotics and medical devices, from the lab and the field.</description>
     <item>
       <title>We finished NSF I-Corps Quantum+X</title>
-      <link>https://nazmulislam-lab.github.io/blog/post.html?slug=nsf-icorps-quantum-x</link>
+      <link>https://nazmulislam.dev/blog/post.html?slug=nsf-icorps-quantum-x</link>
       <guid>https://nazmulislam-lab.github.io/blog/post.html?slug=nsf-icorps-quantum-x</guid>
       <pubDate>Sat, 17 Oct 2026 12:00:00 GMT</pubDate>
       <description>On October 16, our team, Q BioSense, completed the National Science Foundation's I-Corps Quantum+X program.</description>
     </item>
     <item>
       <title>Two Claude skills that fix how AI writes my emails</title>
-      <link>https://nazmulislam-lab.github.io/blog/post.html?slug=stop-slop-humanizer</link>
+      <link>https://nazmulislam.dev/blog/post.html?slug=stop-slop-humanizer</link>
       <guid>https://nazmulislam-lab.github.io/blog/post.html?slug=stop-slop-humanizer</guid>
       <pubDate>Wed, 14 Oct 2026 12:00:00 GMT</pubDate>
       <description>I use Claude to draft email.</description>
     </item>
     <item>
       <title>Customer discovery at Quantum World Congress 2026</title>
-      <link>https://nazmulislam-lab.github.io/blog/post.html?slug=qwc-2026</link>
+      <link>https://nazmulislam.dev/blog/post.html?slug=qwc-2026</link>
       <guid>https://nazmulislam-lab.github.io/blog/post.html?slug=qwc-2026</guid>
       <pubDate>Sun, 11 Oct 2026 18:00:00 GMT</pubDate>
       <description>I went to Quantum World Congress 2026 in College Park with the NSF I-Corps program for customer discovery.</description>
     </item>
     <item>
       <title>Welcome to my site</title>
-      <link>https://nazmulislam-lab.github.io/blog/post.html?slug=welcome</link>
+      <link>https://nazmulislam.dev/blog/post.html?slug=welcome</link>
       <guid>https://nazmulislam-lab.github.io/blog/post.html?slug=welcome</guid>
       <pubDate>Sun, 11 Oct 2026 09:00:00 GMT</pubDate>
       <description>I’ll use this space for notes from the lab and from 12 years of servicing hospital equipment.</description>

@@ -283,8 +283,8 @@ function jsonLd(data) {
     knowsAbout: data.research.map((item) => item.title),
     address: { "@type": "Place", name: person.location },
     email: `mailto:${data.contact.email}`,
-    url: "https://nazmulislam-lab.github.io/",
-    image: `https://nazmulislam-lab.github.io/${person.portrait}`,
+    url: "https://nazmulislam.dev/",
+    image: `https://nazmulislam.dev/${person.portrait}`,
     sameAs: [data.contact.github, data.contact.linkedin, data.contact.x, data.contact.scholar]
   });
 }

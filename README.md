@@ -1,6 +1,6 @@
 # Md Nazmul Islam
 
-Personal site for [nazmulislam-lab.github.io](https://nazmulislam-lab.github.io). It is a static site: HTML, CSS, and JavaScript. GitHub Pages serves it from the root of `main`. There is no bundler. After you edit `data/profile.json`, run `node scripts/build.mjs` so the prerendered HTML on the home page and `work.html` stays in sync for crawlers. The page still refreshes itself from the JSON when JavaScript runs.
+Personal site for [nazmulislam.dev](https://nazmulislam.dev). It is a static site: HTML, CSS, and JavaScript. A home PC serves it with Caddy through a Cloudflare Tunnel and pulls `main` every two minutes. GitHub Pages serves the same files at [nazmulislam-lab.github.io](https://nazmulislam-lab.github.io) as a backup. There is no bundler. After you edit `data/profile.json`, run `node scripts/build.mjs` so the prerendered HTML on the home page and `work.html` stays in sync for crawlers. The page still refreshes itself from the JSON when JavaScript runs.
 
 Family, friends, and colleagues can read the page or use **Ask about Nazmul**. The chat answers from the profile file in the browser. It does not need an API key.
 
@@ -92,7 +92,7 @@ The note, in first person. Use only facts already on the site or in the CV.
 ```
 
 2. Add an entry to [`blog/posts.json`](blog/posts.json): `"slug"`, `"title"`, `"date"`, `"category"`, `"tags"`, and `"file"` (for example `posts/my-note.md`). The slug is the `?slug=` value on `blog/post.html`. `category` is `News` or `Posts`. News is an update for the homepage band. Posts is a general article and stays off that band. A missing category is treated as Posts.
-3. Add an `<item>` to [`feed.xml`](feed.xml) with the same title, date, and link `https://nazmulislam-lab.github.io/blog/post.html?slug=my-note`.
+3. Add an `<item>` to [`feed.xml`](feed.xml) with the same title, date, and link `https://nazmulislam.dev/blog/post.html?slug=my-note`.
 4. Add that same URL to [`sitemap.xml`](sitemap.xml), with `lastmod` set to the post date, and add a link under Notes in [`llms.txt`](llms.txt).
 5. Commit and push. The blog index and the post page read `posts.json`. Run `node scripts/build.mjs` so the news band under the hero includes the new post.
 6. Optional cover: set `"cover"` and `"coverAlt"` on the `posts.json` entry. Paths are from the site root, for example `assets/blog/photo.webp`. `"coverPosition"` (for example `"center 25%"`) frames that cover inside the card. Without `cover`, the card uses `"image"` and `"imageAlt"` when those are set, then the first image in the Markdown. A YouTube video with no image uses that video’s thumbnail. A post with no media stays a text card.
@@ -139,4 +139,4 @@ This repository is a user site. Pages should deploy from the **main** branch, fo
 - `index.html` is at the repository root.
 - `.nojekyll` is present so Jekyll does not rewrite the site. `robots.txt`, `sitemap.xml`, and `llms.txt` sit in the repository root and are served from there.
 
-In the repository settings, under Pages, choose “Deploy from a branch”, branch `main`, folder `/ (root)`. After the next push to `main`, the site is at https://nazmulislam-lab.github.io.
+In the repository settings, under Pages, choose “Deploy from a branch”, branch `main`, folder `/ (root)`. After the next push to `main`, the backup copy is at https://nazmulislam-lab.github.io. Leave the custom domain empty there, or the backup will redirect to nazmulislam.dev.
